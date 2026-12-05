@@ -1,0 +1,150 @@
+{
+  "note": "Literal occurrence is a review aid, not proof of semantic correctness. Terms in figures, plurals and localized names may not match literally.",
+  "audit": [
+    {
+      "id": "java-keywords",
+      "answers": 50,
+      "missingLiteral": []
+    },
+    {
+      "id": "motor-modes",
+      "answers": 4,
+      "missingLiteral": []
+    },
+    {
+      "id": "motor-specs",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "sketch-tools",
+      "answers": 43,
+      "missingLiteral": []
+    },
+    {
+      "id": "feature-tools",
+      "answers": 42,
+      "missingLiteral": []
+    },
+    {
+      "id": "sketch-constraints",
+      "answers": 14,
+      "missingLiteral": []
+    },
+    {
+      "id": "assembly-mates",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "cad-formats",
+      "answers": 16,
+      "missingLiteral": []
+    },
+    {
+      "id": "curve-tools",
+      "answers": 10,
+      "missingLiteral": []
+    },
+    {
+      "id": "rev-structure",
+      "answers": 12,
+      "missingLiteral": []
+    },
+    {
+      "id": "rev-hardware",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "motion-parts",
+      "answers": 25,
+      "missingLiteral": []
+    },
+    {
+      "id": "gear-words",
+      "answers": 21,
+      "missingLiteral": []
+    },
+    {
+      "id": "chain-assembly",
+      "answers": 5,
+      "missingLiteral": []
+    },
+    {
+      "id": "lift-components",
+      "answers": 10,
+      "missingLiteral": []
+    },
+    {
+      "id": "wheel-families",
+      "answers": 5,
+      "missingLiteral": []
+    },
+    {
+      "id": "transmission-types",
+      "answers": 11,
+      "missingLiteral": []
+    },
+    {
+      "id": "core-values",
+      "answers": 6,
+      "missingLiteral": []
+    },
+    {
+      "id": "manual-sections",
+      "answers": 16,
+      "missingLiteral": []
+    },
+    {
+      "id": "match-types",
+      "answers": 11,
+      "missingLiteral": []
+    },
+    {
+      "id": "official-roles",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "judged-awards",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "awards-2024",
+      "answers": 11,
+      "missingLiteral": []
+    },
+    {
+      "id": "awards-2025",
+      "answers": 9,
+      "missingLiteral": []
+    },
+    {
+      "id": "print-materials",
+      "answers": 17,
+      "missingLiteral": []
+    },
+    {
+      "id": "physics-quantities",
+      "answers": 11,
+      "missingLiteral": []
+    },
+    {
+      "id": "control-connections",
+      "answers": 10,
+      "missingLiteral": []
+    },
+    {
+      "id": "drive-team-roles",
+      "answers": 3,
+      "missingLiteral": []
+    },
+    {
+      "id": "award-groups",
+      "answers": 4,
+      "missingLiteral": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  [
+    "layer-00-far",
+    "Opaque panoramic pixel-art environment plate, landscape 3:2, highest supported native resolution. Distant scenery ONLY: cyan blue sky top quarter, chunky ivory clouds, distant green meadow horizon with white daisies/purple foxgloves, fading below into a muted golden amber honeycomb wall and darker mahogany wax cavern bottom. Subtle distant small hex cells, no foreground edges, no wood beams, no bees, no text. Center calm negative space. Strict deliberate chunky square pixel grid, flat limited colors and dither patches. Warm honey palette #ffd469 #e69b25 #ad5610 #69300d #301209. No smooth gradients, no antialias, no blur, no painterly textures. Original cozy 16-bit beehive underground game art.",
+    false
+  ],
+  [
+    "layer-01-combs",
+    "SEPARATE transparent parallax game-art layer, highest native resolution, landscape 3:2. Isolated distant large wax honeycomb clusters framing LEFTMOST and RIGHTMOST 22 percent edges; entire central 56 percent fully TRANSPARENT. Honey/amber muted palette #e69b25 #ad5610 #69300d #301209, reddish deep cell interiors. Intentional chunky square pixel grid, 16-bit retro game art, limited palette with soft square dithering. Vertically repeating clusters at top and bottom must tile. NO sky, background fill, text, bees, ground. Only distant honeycomb clusters on alpha. No smooth gradients or antialias.",
+    true
+  ],
+  [
+    "layer-02-structure",
+    "SEPARATE transparent game-art parallax plate, highest native resolution, landscape 3:2. Isolated wooden beehive support planks, diagonal timber braces, small honey shelves and drips interleaved with amber hexagonal wax cells ONLY at far left and far right 18 percent edges. Spacious central 64 percent fully TRANSPARENT. Chunky deliberate square pixel grid, cozy 16-bit art, limited warm palette #ffd469 #e69b25 #ad5610 #69300d #301209 with dither patches, no painting, no gradients. Timber struts vertically across top and bottom so plate tiles vertically. NO bees, sky, background fill, text.",
+    true
+  ],
+  [
+    "layer-03-honey",
+    "SEPARATE transparent game-art parallax foreground plate, highest native resolution, landscape 3:2. Glowing chunky golden honeycomb rims and hanging honey drips on LEFT and RIGHT edges only, less than 15 percent width on each side, fully transparent center. Warm golden honey #ffd469 #e69b25 #ad5610, terracotta interiors, cream wax caps, square highlights. Chunky intentional square pixel grid, 16-bit game art, limited palette and square dithering, no painting or smooth gradients. Top/bottom cell edges repeat vertically. NO wood, sky, bees, text, background fill.",
+    true
+  ],
+  [
+    "layer-04-foreground",
+    "SEPARATE transparent foreground game art plate, highest native resolution, landscape 3:2. Frame-like dark mahogany wax silhouettes with rich honey orange highlights, big blocky honey drips and tiny golden square flecks on extreme LEFT and RIGHT edges, only 10 percent width each side. Center fully transparent. Strict intentional chunky square pixel grid, limited cozy 16-bit amber palette #e69b25 #ad5610 #69300d #301209. Edge fragments tile vertically. NO solid background, scenery in center, text, bees, gradients, blur or smooth painting.",
+    true
+  ],
+  [
+    "surface-meadow",
+    "SEPARATE transparent surface entrance game art plate, panorama landscape 3:2, highest native resolution. Small friendly wooden beehive cottage with black entrance centered horizontally around upper half, narrow horizontal shelf of yellow honey wax with flowery meadow behind, white daisies, purple foxgloves, little green grass and honey drips below shelf. All objects confined to MIDDLE HORIZONTAL THIRD of canvas between y=35 and 65 percent, rest TRANSPARENT. Cute chunky deliberate square pixel grid, 16-bit retro limited warm palette, #ffd469 #e69b25 #ad5610 #69300d, no bees, text, full background, gradients or blur.",
+    true
+  ],
+  [
+    "bee-sprites",
+    "Transparent pixel-art SPRITE SHEET with FOUR equal cells in one horizontal row, no margins between cells. A single identical cute chunky bee facing RIGHT in each cell, centered at exactly same position, same proportions, yellow-black stripes, tiny brown antennae, little dark feet, ivory wings. Wing flaps: frame1 wings up, frame2 halfway, frame3 wings horizontal, frame4 halfway down. Each cell has ONLY ONE bee, all same size. Sharp chunky square pixels, limited cozy 16-bit palette amber yellow #ffd469 #e69b25, dark brown #301209, ivory wings #fff1c1. No scenery, shadow plane, text, gradients or blur. Fully transparent. Wide aspect ratio.",
+    true
+  ]
+]

@@ -1,0 +1,40 @@
+{
+  "createdOn": "2026-12-05",
+  "scene": {
+    "method": "OpenAI ImageGen",
+    "kind": "Original fictional pixel-art beehive, requested by owner for BIOBUZZ. Not official FIRST artwork or AlphaBit robot imagery.",
+    "original": "C:/Users/yanis/.codex/generated_images/01a246fe-abbf-7fc0-913d-7c93a34ea6c8/exec-825ac633-acef-4393-9ff2-83963c18a87c.png"
+  },
+  "fonts": [
+    {
+      "family": "VT323",
+      "source": "https://github.com/google/fonts/tree/main/ofl/vt323",
+      "license": "SIL OFL 1.1",
+      "licenseFile": "src/content/games/media/VT323-OFL.txt"
+    },
+    {
+      "family": "Jersey 10",
+      "source": "https://github.com/google/fonts/tree/main/ofl/jersey10",
+      "license": "SIL OFL 1.1",
+      "licenseFile": "src/content/games/media/Jersey10-OFL.txt"
+    }
+  ],
+  "assets": [
+    {
+      "path": "src/content/games/media/deep-dive-hive.webp",
+      "bytes": 248352,
+      "sha256": "be205bd23881bc39f89209e7f806f1a22815d01094c0198abc6966cd209486bf"
+    },
+    {
+      "path": "src/content/games/media/VT323-Regular.ttf",
+      "bytes": 147320,
+      "sha256": "954e44d25e0ccd643f4ef15e75d56d3d76590d3c2b1e42b71b13d5df740a51a6"
+    },
+    {
+      "path": "src/content/games/media/Jersey10-Regular.ttf",
+      "bytes": 75864,
+      "sha256": "47405193f6ef4e993e60078dd6f70c3b83e685b59ce2be07956f5119aa2d7ef6"
+    }
+  ],
+  "serving": "Imported only by development routes; not stored in public."
+}
