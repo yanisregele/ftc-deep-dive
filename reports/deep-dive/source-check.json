@@ -1,0 +1,1302 @@
+{
+  "checkedOn": "2026-12-05",
+  "note": "HTTP and hashes prove retrieval. Curated factual corrections are applied after reviewing the retrieved source; availability alone is not semantic verification.",
+  "sources": [
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/Gamepad.html",
+      "status": 200,
+      "bytes": 157271,
+      "sha256": "ec9bc13b5f484983ba9966b4d7cc94bcd395b78aef7233877cb8f05d88d1afce",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/eventloop/opmode/LinearOpMode.html",
+      "status": 200,
+      "bytes": 37469,
+      "sha256": "cdde6836a4b8d6d12ab5e83de676c754a76cace10ed26e4f031b22d6a5c6a0d9",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/eventloop/opmode/OpMode.html",
+      "status": 200,
+      "bytes": 40943,
+      "sha256": "282ddd52d5348437085bbeb8535b0132024f0aa726a14f6fa3b997484167b6d2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/Telemetry.html",
+      "status": 200,
+      "bytes": 83460,
+      "sha256": "041ac8208e5d8c809c2c2f1db82e094acae81e62c2b7a4088752cdd3f1ab7e61",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/util/Range.html",
+      "status": 200,
+      "bytes": 31975,
+      "sha256": "76b8845ac4745f8de5c13a55b2d522ed2f1c6a3d3bf0831d76c40d104cf206ba",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/util/ElapsedTime.html",
+      "status": 200,
+      "bytes": 40787,
+      "sha256": "2f6045dd2ae4d2428e500e961acb2637a11acbaaf1f430acb4300d30dbbdf144",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/package-summary.html",
+      "status": 200,
+      "bytes": 36710,
+      "sha256": "18e1045ff3a2ad561052bd050bf27912f518e42ec638ab020bc6d91577dff4e6",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/HardwareMap.html",
+      "status": 200,
+      "bytes": 75342,
+      "sha256": "11c834f133ca866491a624e6adac5571116205035ab8fd4edc360fe1425d7c39",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/Hardware/10.3.0/com/qualcomm/hardware/lynx/LynxModule.html",
+      "status": 200,
+      "bytes": 153061,
+      "sha256": "df871ace3f0e186fb5013d53963723df98466291fced5e409ab12f4db99d82d4",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/ColorSensor.html",
+      "status": 200,
+      "bytes": 24226,
+      "sha256": "cd5db1fd3a1c75c3d7b49a251d1602e28bd59cb7ec410fdeaeffb3c5e54fddf0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/IMU.html",
+      "status": 200,
+      "bytes": 27641,
+      "sha256": "57eebc07d343dddacaa716dfefe94968b74018954464573159438cc93adf86a2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/navigation/package-summary.html",
+      "status": 200,
+      "bytes": 13711,
+      "sha256": "034f2daf8d996d05db3703392c2a7f75a1b4d45eb5d23c27c7de4d001c4ccfbf",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/Vision/10.3.0/org/firstinspires/ftc/vision/apriltag/AprilTagDetection.html",
+      "status": 200,
+      "bytes": 17328,
+      "sha256": "4c6d0e10b09a33c996e753e723e1f9a472788d41c27267b8a39d3624f4dd8251",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/NormalizedRGBA.html",
+      "status": 200,
+      "bytes": 14817,
+      "sha256": "78e3b89306172bc11eb3c897f754aa9b09092168b20d4c535d239a4a5112c2a0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/DcMotor.html",
+      "status": 200,
+      "bytes": 42067,
+      "sha256": "fb166f8fe7e63e79d75924e832fa1e29546c9220a610d7025ad6bb0aa622e5d1",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/DcMotorEx.html",
+      "status": 200,
+      "bytes": 55093,
+      "sha256": "f4cb53e099b4a0a79a29d1468140a651852be25932c0446943881646a2b1687f",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/Servo.html",
+      "status": 200,
+      "bytes": 28636,
+      "sha256": "489391fb645681d9df83963c586e7ea3d09ba46899e10179d490b257d3b4ceeb",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/CRServo.html",
+      "status": 200,
+      "bytes": 15584,
+      "sha256": "23c2997bc6d4a77a16bb16ea7fff6c1576f96dd0e6d839b690022097e880a018",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/configuration/typecontainers/MotorConfigurationType.html",
+      "status": 200,
+      "bytes": 71140,
+      "sha256": "7f4b2c3e328ecfa554f698ec92ae2bc289a558deeb15ea52c1fb97ab3a74b6fb",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/PIDFCoefficients.html",
+      "status": 200,
+      "bytes": 23109,
+      "sha256": "f1172a536504e66ed6574054cd25245e7dcb23e74997cf76d35e7bdc81ad246d",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/matrices/OpenGLMatrix.html",
+      "status": 200,
+      "bytes": 60186,
+      "sha256": "72d7cd4dfab0003b51cfd5b4d8cea5f9cd7ec2f86ba1929ee433c67916ba0daa",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/matrices/VectorF.html",
+      "status": 200,
+      "bytes": 49371,
+      "sha256": "574fa4821a2db0186307ec4e60e271d2e8e495891e067a6452c14401f3d0d07b",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/navigation/Orientation.html",
+      "status": 200,
+      "bytes": 45882,
+      "sha256": "e4b0bb94a209cf7953b44a959ce561f1f1c1d3f473c27d3d5d159bf1675fabc0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/Vision/10.3.0/org/firstinspires/ftc/vision/VisionPortal.Builder.html",
+      "status": 200,
+      "bytes": 41914,
+      "sha256": "16cf2804b9ddb10cb40268b156128f4e4e6b087c1c7d00b84452100fa260ac02",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/Vision/10.3.0/org/firstinspires/ftc/vision/apriltag/AprilTagProcessor.Builder.html",
+      "status": 200,
+      "bytes": 43604,
+      "sha256": "078cb115ff3f4d465faf3bbd3fcb3886e00c2bbaad9a0442724e628be7b228a8",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/DigitalChannel.html",
+      "status": 200,
+      "bytes": 22418,
+      "sha256": "984addb40cb1888e581a6ca862da30fd279cebd8fe2b725582f52b3d1d43e6dd",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/I2cDeviceSynch.html",
+      "status": 200,
+      "bytes": 43739,
+      "sha256": "81af0982dd9f15f5d05cd33d5c54045a122096cd0667fe818d6d2013dac5835e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/com/qualcomm/robotcore/hardware/ServoController.html",
+      "status": 200,
+      "bytes": 22455,
+      "sha256": "2ee40f9d82ee9fe8bf3bf60cc99e21d88704bbe950b6b9b3f96ee407f2d85cc9",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/Vision/10.3.0/org/firstinspires/ftc/vision/apriltag/AprilTagPoseFtc.html",
+      "status": 200,
+      "bytes": 16429,
+      "sha256": "4c50de009495099646eab2e5e20e813e3175b85f90d07090dd22d79f28c779d9",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.9",
+      "status": 200,
+      "bytes": 204370,
+      "sha256": "8b2d9048c66d52a688c833f5b3fc14d8e44cd0155c8d0bf87c195f9600f10190",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/navigation/DistanceUnit.html",
+      "status": 200,
+      "bytes": 36431,
+      "sha256": "ae2749770712274dc82c05cf175b968e55303ce54433f55c2b8a15ed038dfe9a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://javadoc.io/static/org.firstinspires.ftc/RobotCore/10.3.0/org/firstinspires/ftc/robotcore/external/navigation/AxesOrder.html",
+      "status": 200,
+      "bytes": 25852,
+      "sha256": "db8a08a63919071da6c9f89ef7a2dd5e000d93cc466313f0c4f9e1ecfd7fe439",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-motor-modes/tech-tip-motor-modes.html",
+      "status": 200,
+      "bytes": 26239,
+      "sha256": "3bd36e4e0268d4e1f3f80e235dc3b9237f585b6f162f1eab3f2e2f2348411dc8",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/motors/hd-hex-motor.md",
+      "status": 200,
+      "bytes": 9628,
+      "sha256": "1d8ab7340f64127ea238535deac11e744850b79e2132bb3fa561a7f6cea421c0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/line.htm",
+      "status": 200,
+      "bytes": 37447,
+      "sha256": "5fdb9d9ff6fc29e4d978eaa44f4608912a66c10a3d2ef7ecc9627eb786c22bae",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/rectangle.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/circle.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/arc.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/spline.htm",
+      "status": 200,
+      "bytes": 36451,
+      "sha256": "e9d80c13a78657d14491512d437458472984dce3289cea13a638f191e4236d12",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/point.htm",
+      "status": 200,
+      "bytes": 33045,
+      "sha256": "c7808dd08dd482224620597adafea8692cb8e668d4adaa72b09b836ba4d04263",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/construction.htm",
+      "status": 200,
+      "bytes": 35165,
+      "sha256": "975f1b7ab58950a712f680a03360e83a563b39627ad23a752d673e130032808e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/trim.htm",
+      "status": 200,
+      "bytes": 35457,
+      "sha256": "ae5f2e591284d607b1d51b8bafea3235f80b580ce381e6f0fff904643764d93f",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/extend.htm",
+      "status": 200,
+      "bytes": 36838,
+      "sha256": "11cf8ba70447ba60eb591b8eee221976dd5455c0ac2afb932966f8fe018349cf",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/sketch_fillet.htm",
+      "status": 200,
+      "bytes": 39802,
+      "sha256": "d3c5f18a78e44ec4164f083de7658656fe31a624eaa369f539d4e8559f1c7406",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/sketch_chamfer.htm",
+      "status": 200,
+      "bytes": 39960,
+      "sha256": "7e902b86a4205d1d9cf3d660c05d839fc29fe9e7adcef6fdf2d32d1c050636b3",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/offset.htm",
+      "status": 200,
+      "bytes": 34762,
+      "sha256": "7a250a14de8d11aea64fa4b522cbc51e7bf8173ab80f74cd120769fa86de5c43",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/mirror.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/linearpattern.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/circularpattern.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/polygon.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/ellipse.htm",
+      "status": 200,
+      "bytes": 34992,
+      "sha256": "cb9918275649bd37731b1dda9646cc246d28aef5bbaa9f693db023848696432b",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/text.htm",
+      "status": 200,
+      "bytes": 53531,
+      "sha256": "5e04d86d4c174da2b1f6dc0c5c8cfb58783fc14472a136c7c3f6435d09a9898e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/use.htm",
+      "status": 200,
+      "bytes": 39650,
+      "sha256": "714f173710c8f074b7c66af226f2c2abab4ffce84e0e37b43f911b78adb08013",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/dimension.htm",
+      "status": 200,
+      "bytes": 76733,
+      "sha256": "3f09f1845b4f11f628e8a820e398a94e24505a075329c284ecaafeb6393737a1",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/split.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/midpoint_line.htm",
+      "status": 200,
+      "bytes": 34431,
+      "sha256": "c0202bfbcdf420dfdf63fe08e7abfb0ff7a708048cfd328df81ff32a8ae3c5e9",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/conic.htm",
+      "status": 200,
+      "bytes": 34687,
+      "sha256": "ccc21d698dc8172a0a36a3e51f6d076c21d52e385df5ea639f657ed34dcb2b0e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/bezier.htm",
+      "status": 200,
+      "bytes": 41024,
+      "sha256": "cc36a645740fc62b6a5cfed9df50d4d7d0fe983cdbea0ce0db35872e0e98e434",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/slot.htm",
+      "status": 200,
+      "bytes": 41795,
+      "sha256": "dc645033df8ad96093e8174f340b6a2d27e8b8abde3b1d0dc6c40734822f546b",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/intersection.htm",
+      "status": 200,
+      "bytes": 34750,
+      "sha256": "8e8fc9ffe0fc0066e7ddf83daa8ba0ccab1a5d0aec4f02752a82d2655be6cd36",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/pierce.htm",
+      "status": 200,
+      "bytes": 33898,
+      "sha256": "665198db5d4bbea06e53f38d8bb50087982da67aed56c3e649ef426be4d338c5",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/coincident.htm",
+      "status": 200,
+      "bytes": 33404,
+      "sha256": "abe3da4ef9d10787abe0f58e3c429adc6f9968565e20b8c0f445bd90f56a26ef",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/parallel.htm",
+      "status": 200,
+      "bytes": 33216,
+      "sha256": "8581558f067eb2e9e755be4c1f7ab7003586bcafd692231efb79bed4ffbf8520",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/perpendicular.htm",
+      "status": 200,
+      "bytes": 33209,
+      "sha256": "d4b4e24a0d7aa3fb4e02963dbeb8dd49532cc78832b9ae1b17830202a5e6a49e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/equal.htm",
+      "status": 200,
+      "bytes": 33337,
+      "sha256": "c5903040644b28e626cbb46dbd615eae35a00dfefd25481761651614e1e92445",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/tangent.htm",
+      "status": 200,
+      "bytes": 41979,
+      "sha256": "658c0d5a5d51d2e1fe8e024990333fe5fabf4f7d99bf78f4d0682811bd30c3ae",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/horizontal.htm",
+      "status": 200,
+      "bytes": 33255,
+      "sha256": "a3a2ee14e9c79c8d1b13d851b0f60fd551c30f5de4177c4689105af403561cf5",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/vertical.htm",
+      "status": 200,
+      "bytes": 33214,
+      "sha256": "792636c39cae1b1124553820f8181afa6b25ab10520a78927ba19be8d8ba08ad",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/fix.htm",
+      "status": 200,
+      "bytes": 33279,
+      "sha256": "5b641dc34efc885593208ad0e7904e4172a49dfc7cad53418ce3121f3c4d214f",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/curvature.htm",
+      "status": 200,
+      "bytes": 33601,
+      "sha256": "955c25ef6ac3d34f2a25c87fbe5df6d0f2053f4cc7450729c28dedbf318a1715",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/normal.htm",
+      "status": 200,
+      "bytes": 33265,
+      "sha256": "fc7d58271b55b7b295cb1799afd8a73ea7efa15d77adbe718eeed4699e746c18",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/symmetric.htm",
+      "status": 200,
+      "bytes": 33783,
+      "sha256": "98ea1e0ef4438100d11c9421a78e40b43a208c8c0deb811ff0a3577dc04a62aa",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/midpoint.htm",
+      "status": 200,
+      "bytes": 35615,
+      "sha256": "e539715dd284be70c37977dc3aa402d010388781247587a25089f267c8a52768",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/concentric.htm",
+      "status": 200,
+      "bytes": 33381,
+      "sha256": "035fd4760422148f2965cff7ba77a08821ebe12f6c4fe5b1ddbf7f7ab7a49806",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/sketch_tools.htm",
+      "status": 200,
+      "bytes": 54918,
+      "sha256": "3628634826776f062d72cde39d7b46e372497286e4c341ee5631a5cabedf19c0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/working_with_constraints.htm",
+      "status": 200,
+      "bytes": 66368,
+      "sha256": "fe520854ac900791e8a96f4477c0282a67204ac8fe84f4261290286e47808f9e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/extrude.htm",
+      "status": 200,
+      "bytes": 95025,
+      "sha256": "26034ed116c10e64bb15ef65ee0365863eb239660dae669a2aabb279c25898f3",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/revolve.htm",
+      "status": 200,
+      "bytes": 69840,
+      "sha256": "eec4dcaeccf41993db0f0ad3cfc03891f46f29be97ac2897f85a30d6ae550abe",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/fillet.htm",
+      "status": 200,
+      "bytes": 81135,
+      "sha256": "7a8d76d7b6d961c678e5dedb566cda76d69e57e636b674c71f2e4c84df3d52ad",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/chamfer.htm",
+      "status": 200,
+      "bytes": 50050,
+      "sha256": "ae7773281c9d6dcd42d2db9f2b841eff6f3716309f565f232eb77dcb2f84f675",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/hole.htm",
+      "status": 200,
+      "bytes": 68760,
+      "sha256": "a03772410d850ed354adbac1eae59733920721fc9c76b1087cc4dd16fc12d4be",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/shell.htm",
+      "status": 200,
+      "bytes": 37960,
+      "sha256": "422a03c25b304c8fcd79b3d5c5dc0d9223ccdd86654313957198b25354cc958c",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/sweep.htm",
+      "status": 200,
+      "bytes": 66858,
+      "sha256": "37588e07afffeb7cd09e9cb0bd9431ba65180c019a813668a48352688c99bd98",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/loft.htm",
+      "status": 200,
+      "bytes": 105154,
+      "sha256": "80297ef5f336d79b8b930872443e917bc0ffa45039d600965a036de2adda513a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/boolean.htm",
+      "status": 200,
+      "bytes": 49189,
+      "sha256": "f3f7e09cf7fd05e4e2a34d0c873b70ae0436352bf256393542c98be069b25c63",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/mirror.htm",
+      "status": 200,
+      "bytes": 57607,
+      "sha256": "bd40effe8a5cf72f4e8d27fef5c555269564b090e62c2e0314a22587da67799c",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/linearpattern.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/circularpattern.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/transform.htm",
+      "status": 200,
+      "bytes": 55533,
+      "sha256": "523b077b4ea6d338a80b7b35fcba02eb9a8cbe41d37f2aae1ccaafb0c69fc61a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/plane.htm",
+      "status": 200,
+      "bytes": 58806,
+      "sha256": "6e68a21211f2c78d385ac727dc44320d3624655e5c0fa5d11c602d55f14137fd",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/split.htm",
+      "status": 200,
+      "bytes": 47546,
+      "sha256": "ac768012f808c020810558d5ee41c80e2f552ab883bc67c39acd854e0fe7c272",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/thicken.htm",
+      "status": 200,
+      "bytes": 53326,
+      "sha256": "bd62fed490318024012aff3fd625bb1d0f7d74f852c27ba4261dad93aac36769",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/draft.htm",
+      "status": 200,
+      "bytes": 46853,
+      "sha256": "459ffa66cbb983d7c8281dc77f14af93af279c879148102ef3154fb5092265c3",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/rib.htm",
+      "status": 200,
+      "bytes": 44984,
+      "sha256": "61508a863f6b83b5082cdf7eb7ac63ecc8f5a7f0775438f462ec6902a642939a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/helix.htm",
+      "status": 200,
+      "bytes": 76237,
+      "sha256": "6cc52a76f25cdecf89a90d72fd7b88b7dcfbc7989b25f68ba6f44ab92f301045",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/thread.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/wrap.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/enclose.htm",
+      "status": 200,
+      "bytes": 48736,
+      "sha256": "b2fa170e3ce88cc329a8b9202f3a525af40191f7706286e182f9931a5408d944",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/move_face.htm",
+      "status": 200,
+      "bytes": 46740,
+      "sha256": "a75b58f27705b5ac7999c3ef3a95ffda99922f9fecbb9e5c9edd061ac73b38db",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/delete_face.htm",
+      "status": 200,
+      "bytes": 45503,
+      "sha256": "d8ad14149238f58e5e58d932979033d58475589c5650e78598bceb91e0fd440c",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/replace_face.htm",
+      "status": 200,
+      "bytes": 47764,
+      "sha256": "989e74dd724bd3b49f3239d7c90d830a2b9c841c68da93b06009acd83e4bdd7f",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/offset_surface.htm",
+      "status": 200,
+      "bytes": 46722,
+      "sha256": "8179447e387aaf16cfb9a293e01d06bb58c5e7f88a418f76eaf71d6554882368",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/boundary_surface.htm",
+      "status": 200,
+      "bytes": 57122,
+      "sha256": "1c7c5c3ce9fa5ba60b2df24cfeac6f8ee6669a5f3e2500c16e3c7fa6425be132",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/fill.htm",
+      "status": 200,
+      "bytes": 60518,
+      "sha256": "d5db2497de02fa837aeeb3cf8f1bdb20893a1b5b559ed0f9d24b5a8bf4abbec6",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/ruled_surface.htm",
+      "status": 200,
+      "bytes": 52922,
+      "sha256": "7eaf451b889c2b5ed0c1348e06d2d705a6d5378d9a0459b9876ac05826d1f8b2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/bridging_curve.htm",
+      "status": 200,
+      "bytes": 53335,
+      "sha256": "0629f2794957d0d759fab27786f13dde878763995b079fff40b74ad0da3cb2a6",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/projected_curve.htm",
+      "status": 200,
+      "bytes": 52083,
+      "sha256": "fffac8b2eba9160c9d794086cb4f353b2fc2dc8bc7a4c27869672c00e922ef00",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/composite_curve.htm",
+      "status": 200,
+      "bytes": 48444,
+      "sha256": "857176f16f779b155534d26fa7877f235b132ba038498ad358bd6253e2ee8871",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/3d_fit_spline.htm",
+      "status": 200,
+      "bytes": 55553,
+      "sha256": "1f779e65361bc4654c5a430954ed21978a8f7e33d4c05222ae969b3792d88a1e",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/variable.htm",
+      "status": 200,
+      "bytes": 64297,
+      "sha256": "7f0c31417f3e249684b90641b93ccc274d300ee46cb9d855c7323b2bd3d574eb",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/derived.htm",
+      "status": 200,
+      "bytes": 60709,
+      "sha256": "4ab7148c7019b6a79b425e72d3ab68cc891d7d969ceb661d0a5bf1ab38c35271",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/mateconnector.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/sketch.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/curvepattern.htm",
+      "status": 200,
+      "bytes": 42118,
+      "sha256": "e239ab022306c184179ac49cfae6771aeeb861ae5113011e55a1e2eac3ac9b70",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/mutual_trim.htm",
+      "status": 200,
+      "bytes": 46142,
+      "sha256": "600e26a0f414ba8805e0bc83aa028e3d0a698475d65b06ee8308e27220757dc5",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/offset_curve.htm",
+      "status": 200,
+      "bytes": 58320,
+      "sha256": "640ed0d9367f236acfdae70495fa1434197c3c10e8801cbf8c6c9bfc663e51b9",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/isoparametric_curve.htm",
+      "status": 200,
+      "bytes": 52417,
+      "sha256": "714b316053275d994d0d959634fe103407a4d2acff3d643295e9eda4028010b2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/trim_curve.htm",
+      "status": 200,
+      "bytes": 56198,
+      "sha256": "d322f065a748b0a9eb9212df654b05653a8b4b86ba0856f8be8fa84a91b274a2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/feature_tools.htm",
+      "status": 200,
+      "bytes": 49181,
+      "sha256": "69e4f5df3c01befa65c26ff7d178cd224388e9b71c45cc49cbcbf4bbf0d74c30",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Assembly/mates.htm",
+      "status": 200,
+      "bytes": 104092,
+      "sha256": "6081a2e1b9042758edd1ce323456882513e89b49a4e0f3e3010eecaff8f96984",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/File/exporting_files.htm",
+      "status": 200,
+      "bytes": 96104,
+      "sha256": "67c8f345aa147f6e46e2025568552ad9968d432575c2057a7c01b7ba75040952",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/structure/intro.md",
+      "status": 200,
+      "bytes": 4653,
+      "sha256": "34963da9e3baddfeba7660278aa22036c8e8db0de85e576a01e4c9640927f33b",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/structure/brackets.md",
+      "status": 200,
+      "bytes": 6322,
+      "sha256": "48d244917e8f8c136c3c5d39aa45964881f254ecf2f34c68bd84767afe92062a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/structure/m3-hardware.md",
+      "status": 200,
+      "bytes": 3785,
+      "sha256": "7a59928b874b7e23e10a376b13ef1a0c1719bd94983f6b4d522818cf869af03a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/building/constraining-motion.md",
+      "status": 200,
+      "bytes": 5099,
+      "sha256": "463f820fa3dfd6bd7fb816f70061a552e879ac34090fb90efd08126fe0533268",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/intro.md",
+      "status": 200,
+      "bytes": 5931,
+      "sha256": "a1df2d3614efa78965e4dec21dc633d53e8649aa3256344d93cd74b951b82e65",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/gears.md",
+      "status": 200,
+      "bytes": 12664,
+      "sha256": "d94c311a39691a4561a810e07955c59d9410ef00d0d1fd2039c5fa6183ea8da2",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/wheels.md",
+      "status": 200,
+      "bytes": 8700,
+      "sha256": "d85507a4d2aee83e8bb4e1a3639f034074c8bbb20759c2327a7e35475c6efefd",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/building/supporting-motion.md",
+      "status": 200,
+      "bytes": 1669,
+      "sha256": "67f97e935a79de3e4b486cb51a6adc69177fb4d68f41067405825d9ae8cc9030",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/servos.md",
+      "status": 200,
+      "bytes": 4314,
+      "sha256": "7e26e31e06338635058d5008735eded067a3d56433a1ca13f160c1eed5433deb",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/gears/gears-advanced.md",
+      "status": 200,
+      "bytes": 18365,
+      "sha256": "8ce24c6fa12c4ea66cd8ec8e17906904943535a79c643362b8e49729b861ea4d",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/channel-drivetrain-build-guide/single-sprocket-shaft-assembly.md",
+      "status": 200,
+      "bytes": 5485,
+      "sha256": "119080dd3a2b1bbe360211d1125e06d91b5faa71f03a9e087aa0b914a4e42e9c",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/linear-motion-kit/three-stage-cascading-lift.md",
+      "status": 200,
+      "bytes": 16969,
+      "sha256": "8e18292754cc5e1e6804a690d7e5b20d600b384a29978c091bd88b6ed73513db",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/linear-motion.md",
+      "status": 200,
+      "bytes": 3421,
+      "sha256": "a2278b26a4df4a3743566922834886d38a60a3e35677a80d3a5a253095613fdb",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/sprockets-and-chain.md",
+      "status": 200,
+      "bytes": 12794,
+      "sha256": "3ee263d90de7d039735b6afd69d38bfb21fb53d94185632b34bde1d1a4fa0a88",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-build/motion/timing-belts-and-pulleys.md",
+      "status": 200,
+      "bytes": 8587,
+      "sha256": "21b9b1cb2a51c3e2fbf1bbad705936600f8d5bb81f5fb4663dd6554ebb1e6a39",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "status": 200,
+      "bytes": 134440,
+      "sha256": "5c8f426533bea3da642adbd45986db228340f8f77ffa373c3ea0961e46cc8fc0",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://ftc-resources.firstinspires.org/ftc/game/cm-html/BIOBUZZ%20Competition%20Manual%20-%20TU12.htm",
+      "status": 200,
+      "bytes": 1189559,
+      "sha256": "8287714ece7d539c55d92f1c53820b1106b40d452bac224b98c79cfa1578f765",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://ftc-events.firstinspires.org/2023/ROCMP/awards",
+      "status": 200,
+      "bytes": 23189,
+      "sha256": "a184cc959f7a6119ac7df3c3a59018e39288fe1ca35d639d0f98679e4becd49a",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://ftc-events.firstinspires.org/2024/ROVLT/awards",
+      "status": 200,
+      "bytes": 20473,
+      "sha256": "bffa1118c655914b601ebe1abf5c3d645a78610c05b81351d7e1743af65f9ec6",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://help.prusa3d.com/materials",
+      "status": 200,
+      "bytes": 1329666,
+      "sha256": "7cae387c0ff8142b2e4762d5d100aa66e3a6628aa0cb16678c5b1242862b9da7",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "url": "https://docs.revrobotics.com/duo-control/control-system-overview/control-hub-basics.md",
+      "status": 200,
+      "bytes": 15819,
+      "sha256": "ab293616601670cd458add854776a3b0730c5d9a2f1c75c1b596a07ffa28a4ad",
+      "checkedOn": "2026-12-05"
+    }
+  ],
+  "questions": [
+    {
+      "id": "gamepad-fields",
+      "category": "programare",
+      "answers": 47
+    },
+    {
+      "id": "linear-opmode",
+      "category": "programare",
+      "answers": 21
+    },
+    {
+      "id": "opmode",
+      "category": "programare",
+      "answers": 13
+    },
+    {
+      "id": "telemetry",
+      "category": "programare",
+      "answers": 21
+    },
+    {
+      "id": "range",
+      "category": "programare",
+      "answers": 3
+    },
+    {
+      "id": "elapsed-time",
+      "category": "strategie",
+      "answers": 10
+    },
+    {
+      "id": "hardware-types",
+      "category": "hardware",
+      "answers": 117
+    },
+    {
+      "id": "hardware-map",
+      "category": "hardware",
+      "answers": 13
+    },
+    {
+      "id": "lynx-module",
+      "category": "hardware",
+      "answers": 73
+    },
+    {
+      "id": "color-sensor",
+      "category": "senzori",
+      "answers": 14
+    },
+    {
+      "id": "imu",
+      "category": "senzori",
+      "answers": 12
+    },
+    {
+      "id": "navigation-types",
+      "category": "senzori",
+      "answers": 26
+    },
+    {
+      "id": "apriltag-detection",
+      "category": "senzori",
+      "answers": 10
+    },
+    {
+      "id": "normalized-rgba",
+      "category": "senzori",
+      "answers": 4
+    },
+    {
+      "id": "dc-motor",
+      "category": "motoare",
+      "answers": 24
+    },
+    {
+      "id": "dc-motor-ex",
+      "category": "motoare",
+      "answers": 41
+    },
+    {
+      "id": "servo",
+      "category": "motoare",
+      "answers": 13
+    },
+    {
+      "id": "cr-servo",
+      "category": "motoare",
+      "answers": 12
+    },
+    {
+      "id": "motor-configuration",
+      "category": "motoare",
+      "answers": 33
+    },
+    {
+      "id": "pidf-fields",
+      "category": "inginerie",
+      "answers": 5
+    },
+    {
+      "id": "matrix",
+      "category": "inginerie",
+      "answers": 31
+    },
+    {
+      "id": "vector",
+      "category": "inginerie",
+      "answers": 14
+    },
+    {
+      "id": "orientation-fields",
+      "category": "inginerie",
+      "answers": 7
+    },
+    {
+      "id": "vision-builder",
+      "category": "strategie",
+      "answers": 11
+    },
+    {
+      "id": "tag-builder",
+      "category": "strategie",
+      "answers": 12
+    },
+    {
+      "id": "digital-channel",
+      "category": "hardware",
+      "answers": 10
+    },
+    {
+      "id": "i2c-synch",
+      "category": "senzori",
+      "answers": 37
+    },
+    {
+      "id": "servo-controller",
+      "category": "hardware",
+      "answers": 11
+    },
+    {
+      "id": "tag-pose",
+      "category": "strategie",
+      "answers": 9
+    },
+    {
+      "id": "java-keywords",
+      "category": "programare",
+      "answers": 50
+    },
+    {
+      "id": "distance-units",
+      "category": "senzori",
+      "answers": 4
+    },
+    {
+      "id": "axes-orders",
+      "category": "senzori",
+      "answers": 12
+    },
+    {
+      "id": "motor-modes",
+      "category": "motoare",
+      "answers": 4
+    },
+    {
+      "id": "motor-specs",
+      "category": "motoare",
+      "answers": 9
+    },
+    {
+      "id": "sketch-tools",
+      "category": "CAD",
+      "answers": 43
+    },
+    {
+      "id": "feature-tools",
+      "category": "CAD",
+      "answers": 42
+    },
+    {
+      "id": "sketch-constraints",
+      "category": "CAD",
+      "answers": 14
+    },
+    {
+      "id": "assembly-mates",
+      "category": "CAD",
+      "answers": 9
+    },
+    {
+      "id": "cad-formats",
+      "category": "CAD",
+      "answers": 16
+    },
+    {
+      "id": "curve-tools",
+      "category": "CAD",
+      "answers": 10
+    },
+    {
+      "id": "rev-structure",
+      "category": "hardware",
+      "answers": 12
+    },
+    {
+      "id": "rev-hardware",
+      "category": "hardware",
+      "answers": 9
+    },
+    {
+      "id": "motion-parts",
+      "category": "mecanisme",
+      "answers": 25
+    },
+    {
+      "id": "gear-words",
+      "category": "mecanisme",
+      "answers": 21
+    },
+    {
+      "id": "chain-assembly",
+      "category": "mecanisme",
+      "answers": 5
+    },
+    {
+      "id": "lift-components",
+      "category": "mecanisme",
+      "answers": 10
+    },
+    {
+      "id": "wheel-families",
+      "category": "mecanisme",
+      "answers": 5
+    },
+    {
+      "id": "transmission-types",
+      "category": "mecanisme",
+      "answers": 11
+    },
+    {
+      "id": "core-values",
+      "category": "reguli",
+      "answers": 6
+    },
+    {
+      "id": "manual-sections",
+      "category": "reguli",
+      "answers": 16
+    },
+    {
+      "id": "match-types",
+      "category": "strategie",
+      "answers": 11
+    },
+    {
+      "id": "official-roles",
+      "category": "reguli",
+      "answers": 9
+    },
+    {
+      "id": "judged-awards",
+      "category": "premii",
+      "answers": 9
+    },
+    {
+      "id": "awards-2024",
+      "category": "premii",
+      "answers": 11
+    },
+    {
+      "id": "awards-2025",
+      "category": "premii",
+      "answers": 9
+    },
+    {
+      "id": "print-materials",
+      "category": "inginerie",
+      "answers": 17
+    },
+    {
+      "id": "physics-quantities",
+      "category": "inginerie",
+      "answers": 11
+    },
+    {
+      "id": "control-connections",
+      "category": "hardware",
+      "answers": 10
+    },
+    {
+      "id": "drive-team-roles",
+      "category": "strategie",
+      "answers": 3
+    },
+    {
+      "id": "award-groups",
+      "category": "premii",
+      "answers": 4
+    }
+  ]
+}
