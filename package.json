@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
     "build": "next build --webpack",
+    "build:pages": "node tools/build-pages.mjs",
+    "deploy:pages": "npm run build:pages && node tools/deploy-pages.mjs",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "node --test tools/deep-dive.test.mjs tools/hive-scene.test.mjs tools/hive-journey.test.mjs tools/hive-deep-motion.test.mjs tools/scene-assets.test.mjs tools/hive-life.test.mjs tools/hive-colony.test.mjs"

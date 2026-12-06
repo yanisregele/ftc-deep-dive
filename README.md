@@ -1,5 +1,20 @@
 # FTC Deep Dive — BIOBUZZ
 
+## Joc public — GitHub Pages
+
+https://yanisregele.github.io/ftc-deep-dive/
+
+Publicat la cererea proprietarului. `gh-pages` conține exportul static;
+codul de lucru rămâne pe `codex/biobuzz-camera-journey`. Un simplu push al
+codului nu actualizează automat jocul public. Pentru actualizare:
+`npm run deploy:pages` (Git Credential Manager autentificat este necesar).
+`npm run build:pages` produce doar exportul în `out/`, ignorat în branch-ul sursă.
+Scriptul adaptează căile asset-urilor la `/ftc-deep-dive/`.
+Rularea locală prin `npm run dev` păstrează rutele normale.
+Debug cu răspunsuri: http://127.0.0.1:3000/?debug=1 — exclus din versiunea publică.
+Verificare publică: loader complet, răspuns acceptat în Clasic, Pas în Endless,
+fără erori sau avertismente în consola tabului nou.
+
 ## Scena și colonia — 6 decembrie 2026
 
 Casa este așezată pe aceeași linie de sol cu robotul. Platforma din ilustrația
