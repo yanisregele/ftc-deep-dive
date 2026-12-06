@@ -1,0 +1,18 @@
+{
+  "generator": "Built-in image_gen, 2026-12-06",
+  "assets": [
+    {
+      "source": "soil-v2.png",
+      "runtime": "public/game/bg/soil-v2.webp",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: seamless pixel art soil texture tile for a warm honeybee hive 2D game. Create a square, perfectly tileable cross section of rich brown earth, no surface edge or grass, just soil throughout. Handcrafted polished 16-bit pixel art, logical 128x128 pixel grid enlarged nearest-neighbor, hard square pixel clusters, no antialias or soft painting. Deep cocoa umber shadows, toasted ochre lit dirt clumps, warm sienna pebble clusters, small muted grey stones, delicate branching tan roots in occasional corners. Irregular organic shapes, varied scales, detailed but restrained low contrast texture. Soil is cozy and dimensional like Stardew Valley underground, warm amber honeycomb world. Continuous texture reaches all four boundaries; no vignette or frame. No honeycombs, no characters, no text, no gradient, no glowing lights, no big boulders. Soil occupies entire canvas. Seamless horizontal and vertical tiling."
+    },
+    {
+      "source": "bee-body-v2.png",
+      "runtime": "public/game/bg/bee-body-v2.webp",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: a single original bee BODY sprite for a cozy polished 16-bit pixel-art honey hive game. Transparent background. Side view facing RIGHT, horizontal oval body, friendly round head at right. IMPORTANT: NO WINGS at all, wings will be added as separate animated layers by game engine. Compact bumblebee body with 3 rich toasted-brown stripes over golden ochre amber fur, creamy yellow sunlit highlights upper left, honey brown shadow underside, small shiny black friendly eye with one ivory pixel catchlight, two tiny dark bent antennae, tiny dark legs tucked under body. Dark chocolate pixel outline, beautiful hand placed pixel clusters, warm handcrafted detailed Stardew-like sprite. No smooth vectors, no antialias, no gradients, no soft glow, no 3D render. Strict crisp square pixel grid, designed as a 48 by 32 logical pixel sprite enlarged to high resolution nearest neighbor. Full body centered with small transparent padding, side profile facing right. No scenery, no honey pot, no objects, no text, NO WINGS. Use amber #edb652, warm ivory #ffe2a0, sienna #b7772c, cocoa #382c25. Shape is rounded and appealing, richly shaded pixel clusters."
+    }
+  ],
+  "integration": "Original warm raster art with independent code-native wings, pollen baskets and feeding layer. Nearest-neighbor logical resolution, original alpha preserved. Rebuild with node tools/build-hive-assets.mjs."
+}

@@ -6,6 +6,7 @@ import { Battery, Volume2, VolumeX, CircleHelp, X, Download, Maximize, Minimize 
 import { HiveScene } from "./hive-scene";
 import { useSceneAssets } from "./scene-asset-gate";
 import { HIVE_ZONES } from "./hive-scene-config";
+import type { DiveSound } from "@/lib/dive-audio";
 import {
   TIERS,
   examples,
@@ -38,6 +39,7 @@ type ArcadeActions = {
   pass(): void;
   changeAnswer(value: string): void;
   toggleSound(): void;
+  sceneSound(event: DiveSound, points?: number): void;
   menu(): void;
   copyResult(): void;
   exportRejected(): void;
@@ -113,7 +115,7 @@ export function DiveArcade({
   const actionsRef = useRef(a);
   useEffect(() => { actionsRef.current = a; });
   const entered = useCallback(() => { setEntering(false); actionsRef.current.start(); }, []);
-  function begin() { if (ready && !entering) { a.menu(); setSettledDepth(0); setEntering(true); } }
+  function begin() { if (ready && !entering) { a.sceneSound("enter"); a.menu(); setSettledDepth(0); setEntering(true); } }
   function menu() { setEntering(false); a.menu(); }
   const [biome, setBiome] = useState(0);
   const reachedBiome = useCallback((zone: number) => setBiome(zone), []);
@@ -180,6 +182,7 @@ export function DiveArcade({
           refusal={m.notice.startsWith("Nu găsesc") ? `${attempts}:${m.notice}` : ""}
           record={m.record}
           sound={m.sound}
+          onSound={a.sceneSound}
           onBiome={reachedBiome}
           animateDescent={!!(feedback && result?.outcome === "accepted")}
           reduced={!!reduce}

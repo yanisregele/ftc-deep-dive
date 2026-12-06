@@ -94,5 +94,17 @@
     "width": 14,
     "height": 14,
     "bytes": 78
+  },
+  {
+    "file": "soil-v2.webp",
+    "width": 256,
+    "height": 256,
+    "bytes": 77728
+  },
+  {
+    "file": "bee-body-v2.webp",
+    "width": 64,
+    "height": 40,
+    "bytes": 4066
   }
 ]

@@ -4,7 +4,7 @@ export const SCENE_ASSETS: readonly SceneAsset[] = [
   ...[
     "layer-00-sky", "layer-01-combs", "layer-02-structure", "layer-03-honey",
     "layer-04-foreground", "surface-meadow", "surface-flowers", "bee-flap",
-    "pollen", "honey-drop", "cell-shine",
+    "pollen", "honey-drop", "cell-shine", "soil-v2", "bee-body-v2",
     ...[0, 1, 2, 3, 4, 5].map(index => `zone-${String(index).padStart(2, "0")}-wall`),
   ].map(name => ({ url: `/game/bg/${name}.webp`, kind: "image" as const })),
   { url: "/game/fonts/VT323-Regular.ttf", kind: "font", family: "Dive Pixel" },

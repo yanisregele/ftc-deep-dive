@@ -116,5 +116,16 @@ const colors = { a: [255, 216, 112, 255], b: [232, 152, 40, 255], c: [255, 241, 
 await save("pollen", sprite([".a.", "aca", ".a."], colors), 3, 3, 2);
 await save("honey-drop", sprite(["..a..", "..a..", ".aaa.", ".aca.", "aacab", "abbab", ".bbb."], colors), 5, 7, 2);
 await save("cell-shine", sprite(["...c...", "...a...", "..aaa..", "caaaaac", "..aaa..", "...a...", "...c..."], colors), 7, 7, 2);
+// V2 artwork keeps generated alpha. Downsample once onto a logical pixel grid;
+// rendering uses nearest-neighbour scaling, including the independent wings.
+await sharp(path.join(source, "soil-v2.png")).resize(256, 256, { kernel: "nearest" })
+  .webp({ lossless: true }).toFile(path.join(out, "soil-v2.webp"));
+await sharp(path.join(source, "bee-body-v2.png")).trim({ background: "#00000000", threshold: 20 })
+  .resize(64, 40, { fit: "contain", background: "#00000000", kernel: "nearest" })
+  .webp({ lossless: true }).toFile(path.join(out, "bee-body-v2.webp"));
+for (const name of ["soil-v2", "bee-body-v2"]) {
+  const file = `${name}.webp`, meta = await sharp(path.join(out, file)).metadata();
+  manifest.push({ file, width: meta.width, height: meta.height, bytes: (await stat(path.join(out, file))).size });
+}
 await writeFile(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(`Built ${manifest.length + 1} assets; ${Math.round(manifest.reduce((n, a) => n + a.bytes, 0) / 1024)} KiB + bee sheet.`);

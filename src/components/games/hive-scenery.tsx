@@ -5,14 +5,14 @@ export function SoilSection() {
       <path id="soil-tunnel" data-tunnel />
       <mask id="soil-cutout"><rect width="100%" height="100%" fill="white"/><use href="#soil-tunnel" fill="black"/></mask>
       <linearGradient id="soil-depth" x2="0" y2="1"><stop stopColor="#82603d"/><stop offset=".38" stopColor="#59402d"/><stop offset="1" stopColor="#302116"/></linearGradient>
-      <pattern id="soil-grain" width="264" height="228" patternUnits="userSpaceOnUse"><path d="M16 28h12v5H16zM94 140h16v6H94zM182 64h8v4h-8zM222 196h16v8h-16zM60 196h6v6h-6zM164 178h10v4h-10zM40 104h14v4H40z" fill="#c09b6a" opacity=".4"/><path d="M148 24h24v8h8v12h-8v4h-24v-8h-8V28h8zM12 160h16v8h8v8H12v-8H6v-8z" fill="#777365"/><path d="M148 24h24v6h-24zM12 160h16v4H12z" fill="#b3aa89"/><path d="M222 102h16v6h-16zM72 40h8v8h-8z" fill="#3b281b"/></pattern>
-      <pattern id="soil-roots" width="640" height="680" patternUnits="userSpaceOnUse"><path d="M80 0v42h18v64H82v42h20v48H88v58h24v52h-12v52h20v46M98 108h48v24h36v46h34M88 240H54v30H28v42M406 0v60h-20v50h22v62h-14v38h22v58h-18v70h20v44M408 160h42v22h40v42h28M398 282h-42v38h-32v34" fill="none" stroke="#b39656" strokeWidth="9"/><path d="M80 0v42h18v64M406 0v60h-20v50" fill="none" stroke="#e1bc70" strokeWidth="4"/></pattern>
+      <pattern id="soil-grain" width="768" height="768" patternUnits="userSpaceOnUse"><image href="/game/bg/soil-v2.webp" width="768" height="768" preserveAspectRatio="none"/></pattern>
+      <pattern id="soil-turf" width="96" height="32" patternUnits="userSpaceOnUse"><path d="M0 0h96v16H0zM4 16h12v8H4zM28 16h8v12h-8zM52 16h20v6H52zM80 16h8v10h-8z" fill="#425c2a"/><path d="M0 0h96v6H0zM8 6h12v6H8zM40 6h8v8h-8zM72 4h16v6H72z" fill="#8b9b42"/><path d="M24 0v8h4V0zM60 0v4h8V0zM88 8h8v4h-8z" fill="#b7b568"/></pattern>
       <linearGradient id="shaft-light" x2="1" y2="0"><stop stopColor="#160f0d"/><stop offset=".5" stopColor="#352317"/><stop offset="1" stopColor="#160f0d"/></linearGradient>
     </defs>
-    <g mask="url(#soil-cutout)"><rect width="100%" height="100%" fill="url(#soil-depth)"/><rect width="100%" height="100%" fill="url(#soil-grain)"/>
-    <g fill="none" strokeLinecap="square">{Array.from({length:18},(_,i)=><path key={i} data-root-stem={i} stroke={i%3 ? "#a1854f" : "#d2ad64"} strokeWidth={i%3+5}/>)}</g>
-    </g><use href="#soil-tunnel" fill="none" stroke="#916130" strokeWidth="16"/>
-    <path data-sod fill="#567d36"/><path data-grass-line fill="none" stroke="#a0ae4f" strokeWidth="12"/>
+    <g mask="url(#soil-cutout)"><rect width="100%" height="100%" fill="url(#soil-depth)"/><rect width="100%" height="100%" fill="url(#soil-grain)" opacity=".88"/>
+    <g fill="none" strokeLinecap="square" opacity=".16">{Array.from({length:18},(_,i)=><path key={i} data-root-stem={i} stroke={i%3 ? "#a1854f" : "#d2ad64"} strokeWidth={i%3+2}/>)}</g>
+    </g><use href="#soil-tunnel" fill="none" stroke="#3c271b" strokeWidth="6"/>
+    <path data-sod fill="url(#soil-turf)"/><path data-grass-line fill="none" stroke="#a2ab55" strokeWidth="4"/>
   </svg>;
 }
 export function HiveScenery() {
@@ -37,18 +37,22 @@ export function HiveScenery() {
   </>;
 }
 
+/** Layered 48px sprite: amber shell, ink contour, blue pearl wings. */
 export function BeeArt() {
-  return <svg viewBox="0 0 48 48" shapeRendering="crispEdges">
-    <g data-bee-wings fill="#e9f2d5"><path d="M10 19H2V7h10v4h6v12zM24 20V8h8V2h10v14h-6v6z"/><path d="M4 8h6v5H4zM34 4h6v5h-6z" fill="#fff9de"/></g>
-    <g data-bee-legs stroke="#543322" strokeWidth="2"><path d="M16 34v8m8-8v9m8-10v8"/></g>
-    <g data-bee-pollen fill="#f7a932"><path d="M10 36h8v8h-8zM28 36h8v8h-8z"/><path d="M11 36h4v3h-4zM29 36h4v3h-4z" fill="#ffdf76"/></g>
-    <path d="M9 22h7v-4h18v4h7v6h4v9h-5v5H14v-5H8V26H4v-3z" fill="#36291c"/>
-    <path d="M12 24h26v12h-5v4H17v-4h-5z" fill="currentColor"/><path d="M19 24h5v16h-5zM30 24h4v14h-4z" fill="#59412b"/>
-    <path data-bee-fluff d="M9 24h8v5H9zM12 35h8v5h-8zM33 35h6v4h-6z" fill="#f0e2b2"/>
-    <g data-bee-face><path d="M38 26h8v8h-8z" fill="currentColor"/><path d="M42 25h3v3h-3z" fill="#291c19"/><path data-bee-mouth d="M43 32h5v2h-5z" fill="#9d5929"/></g>
-    <path data-bee-helmet d="M34 22v-6h10v4h4v7H37v-5z" fill="#435c5d"/><path data-bee-sleep d="M39 26h7v2h-7z" fill="#422f2c"/>
-    <path data-bee-meal d="M43 36h4v4h3v5h-8v-5z" fill="#ffcb58"/>
-    <g data-bee-partner><path d="M0 4h7v4H0zM10 0h8v8h-8z" fill="#fff0c1"/><path d="M0 10h20v11H0z" fill="#efbb4e"/><path d="M5 10h4v11H5zM13 10h4v11h-4z" fill="#493422"/></g>
+  return <svg viewBox="0 0 48 48" shapeRendering="crispEdges" aria-hidden="true">
+    <g data-bee-wings>
+      <path d="M14 24H8v-4H4V10h4V6h6v4h4v6h4v10zM23 23v-9h4V8h4V4h8v4h4v10h-4v4h-8v4z" fill="#596d68"/>
+      <path d="M12 22H8V12h4v-2h2v6h4v6zM27 21v-7h4V8h6v2h2v6h-4v4z" fill="#b8dfd7"/>
+      <path d="M8 10h4v6H8zM31 8h6v4h-6zM27 16h4v4h-4z" fill="#f0f3ce"/>
+      <path d="M12 18h4v4h-4zM31 16h4v4h-4z" fill="#8cb9b2"/>
+    </g>
+    <image data-bee-body href="/game/bg/bee-body-v2.webp" x="0" y="12" width="48" height="32"/>
+    <g data-bee-face><path data-bee-mouth d="M43 34h4v2h-4z" fill="#74432e"/></g>
+    <g data-bee-pollen><path d="M11 36h7v7h-7zM29 36h7v7h-7z" fill="#9f5d2b"/><path d="M12 36h5v5h-5zM30 36h5v5h-5z" fill="#f0ba4c"/><path d="M12 36h2v2h-2zM30 36h2v2h-2z" fill="#ffe4a0"/></g>
+    <path data-bee-helmet d="M32 23v-5h3v-3h7v4h4v7H34v-3z" fill="#657a64"/>
+    <path data-bee-sleep d="M40 28h4v2h-4zM42 26h2v2h-2z" fill="#d5a348"/>
+    <path data-bee-meal d="M44 37h3v3h2v4h-6v-4h1z" fill="#f6ca63"/>
+    <g data-bee-partner><path d="M1 7V2h5v7h3V0h5v8h-3v3H4z" fill="#c4e6d9"/><image href="/game/bg/bee-body-v2.webp" x="-2" y="7" width="24" height="16"/></g>
   </svg>;
 }
 

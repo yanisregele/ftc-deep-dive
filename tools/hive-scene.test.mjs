@@ -165,6 +165,28 @@ test("milestone callback fires as camera crosses the threshold, before settling"
 });
 
 
+test("crossing successive zones keeps existing blend weights and never flashes the screen", () => {
+  let props={depth:200,active:true,record:0,animateDescent:false,reduced:false,
+    counter:{current:{textContent:""}},onSettled(){},children:null};
+  const scene=sceneHarness(module.exports,props);
+  scene.step(180);
+  const palettes=scene.root.querySelectorAll("[data-palette]");
+  let previous=palettes.map(node=>Number(node.style.opacity)), crossings=0;
+  let lastZone=scene.root.dataset.biome;
+  props={...props,depth:635,animateDescent:true};scene.render(props);
+  for(let i=0;i<400;i++) {
+    scene.step();
+    const weights=palettes.map(node=>Number(node.style.opacity));
+    assert.ok(Math.abs(weights.reduce((a,b)=>a+b,0)-1)<1e-9, "Color coverage stays constant");
+    assert.ok(weights.every((weight,j)=>Math.abs(weight-previous[j])<.023), "No layer resets at a new boundary");
+    if(lastZone!==scene.root.dataset.biome)crossings++;
+    lastZone=scene.root.dataset.biome; previous=weights;
+  }
+  assert.ok(crossings>=4);
+  assert.equal(scene.root.querySelector("[data-flash]"),null);
+  scene.dispose();
+});
+
 test("anticipation, fall and recovery meet without position or velocity discontinuities", () => {
   const {fallOffset, FALL_HOP_END, FALL_PEAK_AT}=module.exports;
   const epsilon=1e-5;

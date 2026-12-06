@@ -14,6 +14,7 @@ import {
 } from "@/lib/deep-dive";
 import { readRecord, readRejected, recordRejected, writeRecord } from "@/lib/deep-dive-storage";
 import { DiveArcade } from "./dive-arcade";
+import { DiveAudio, type DiveSound } from "@/lib/dive-audio";
 const questions = bank.questions as Question[];
 const byId = new Map(questions.map((question) => [question.id, question]));
 export function DeepDive() {
@@ -32,8 +33,7 @@ export function DeepDive() {
   const answerField = useRef<HTMLInputElement>(null);
   const feedbackTitle = useRef<HTMLHeadingElement>(null);
   const resultTitle = useRef<HTMLHeadingElement>(null);
-  const audio = useRef<AudioContext | null>(null);
-  const soundEnabled = useRef(false);
+  const audio = useRef<DiveAudio | null>(null);
   const warnedRound = useRef("");
   const [rejectedCount, setRejectedCount] = useState(0);
   const question = session ? byId.get(session.deck[session.index])! : null;
@@ -44,25 +44,7 @@ export function DeepDive() {
     current.current = next;
     setSession(next);
   }
-  function beep(kind: "success" | "miss" | "warning") {
-    if (!soundEnabled.current || !audio.current) return;
-    try {
-      const context = audio.current;
-      if (context.state === "suspended") void context.resume();
-      const oscillator = context.createOscillator(),
-        gain = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = kind === "success" ? 660 : kind === "warning" ? 420 : 190;
-      gain.gain.setValueAtTime(0.035, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.16);
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + 0.17);
-    } catch {
-      /* Sound is optional; game state never depends on it. */
-    }
-  }
+  function sfx(event: DiveSound, points?: number) { audio.current?.play(event, points); }
   function rejected(q: Question, value: string) {
     if (!value.trim()) return;
     try {
@@ -88,7 +70,7 @@ export function DeepDive() {
           : "Scrie un răspuns sau alege Pas.",
       );
       rejected(q, buffer.current);
-      beep("miss");
+      sfx("rejected");
       answerField.current?.focus();
       answerField.current?.select();
       return;
@@ -102,7 +84,7 @@ export function DeepDive() {
           ? "Ai ales Pas. Zero puncte."
           : "Timpul a expirat. Răspunsul din câmp nu a fost acceptat.",
     );
-    beep(last.outcome === "accepted" ? "success" : "miss");
+    sfx(last.outcome === "accepted" ? "accepted" : last.outcome === "passed" ? "pass" : "timeout", last.points);
     commit(next);
   }
 
@@ -118,12 +100,11 @@ export function DeepDive() {
     return () => cancelAnimationFrame(frame);
   }, [mode]);
 
-  useEffect(
-    () => () => {
-      if (audio.current) void audio.current.close();
-    },
-    [],
-  );
+  useEffect(() => {
+    const visibility = () => audio.current?.setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", visibility);
+    return () => { document.removeEventListener("visibilitychange", visibility); audio.current?.dispose(); };
+  }, []);
 
   useEffect(() => {
     if (!playing || !session) return;
@@ -146,6 +127,7 @@ export function DeepDive() {
         const q = byId.get(active.deck[active.index])!;
         const next = settleRound(active, q, buffer.current, "timeout", now);
         const last = next.rounds.at(-1)!;
+        sfx(last.outcome === "accepted" ? "accepted" : "timeout", last.points);
         if (last.outcome === "timeout" && buffer.current.trim()) {
           try {
             recordRejected(q.id, buffer.current);
@@ -165,16 +147,7 @@ export function DeepDive() {
       } else if (active.deadline - now <= 5000 && warnedRound.current !== roundKey) {
         warnedRound.current = roundKey;
         setNotice("Mai ai 5 secunde. La expirare, răspunsul din câmp se trimite automat.");
-        if (soundEnabled.current && audio.current) {
-          const oscillator = audio.current.createOscillator();
-          const gain = audio.current.createGain();
-          oscillator.frequency.value = 420;
-          gain.gain.value = 0.025;
-          oscillator.connect(gain);
-          gain.connect(audio.current.destination);
-          oscillator.start();
-          oscillator.stop(audio.current.currentTime + 0.1);
-        }
+        sfx("warning");
       }
     }
     const interval = window.setInterval(tick, 100);
@@ -218,6 +191,7 @@ export function DeepDive() {
     setCopy("idle");
     warnedRound.current = "";
     commit(newSession(mode, questions, now));
+    sfx("question");
   }
   function advance() {
     if (!current.current) return;
@@ -236,24 +210,22 @@ export function DeepDive() {
     setNotice("");
     setClock(now);
     commit(next);
+    sfx(next.phase === "results" ? "finish" : "question");
   }
   function submit(event: FormEvent) {
     event.preventDefault();
+    sfx("submit");
     finishRound("submit");
   }
   function toggleSound() {
     const enabled = !sound;
-    if (enabled) {
-      try {
-        audio.current ??= new AudioContext();
-        void audio.current.resume();
-      } catch {
-        setNotice("Sunetul nu este disponibil în acest browser.");
-        return;
-      }
+    audio.current ??= new DiveAudio();
+    if (!audio.current.setEnabled(enabled)) {
+      setNotice("Sunetul nu este disponibil în acest browser.");
+      return;
     }
-    soundEnabled.current = enabled;
     setSound(enabled);
+    if (enabled) sfx("question");
   }
   async function copyResult() {
     if (!session) return;
@@ -320,6 +292,7 @@ export function DeepDive() {
         advance,
         submit,
         toggleSound,
+        sceneSound: sfx,
         copyResult,
         exportRejected,
         pass: () => finishRound("pass"),
@@ -333,6 +306,7 @@ export function DeepDive() {
             finishRound("timeout");
             return;
           }
+          if (value !== buffer.current) sfx(value.length < buffer.current.length ? "erase" : "type");
           buffer.current = value;
           setInput(value);
           setNotice("");

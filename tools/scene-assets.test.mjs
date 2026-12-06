@@ -89,7 +89,7 @@ test("first server HTML already contains the styled loading screen and an inert 
   assert.ok(html.includes("data-hive-loader"));
   assert.ok(html.includes('data-phase="loading"'));
   assert.ok(html.includes('data-revealed="false" inert="" aria-hidden="true"'));
-  assert.ok(html.includes('<progress class="daisy-progress hive-loader-progress" value="0" max="19"'));
+  assert.ok(html.includes(`<progress class="daisy-progress hive-loader-progress" value="0" max="${assets.SCENE_ASSETS.length}"`));
   assert.ok(html.includes("hive-loader-robot"));
   assert.ok(html.includes('as="font"'));
   assert.ok(html.includes('prefers-reduced-motion:reduce'));

@@ -7,6 +7,7 @@ import { newBee, beePose, type Bee } from "./hive-colony";
 import { idlePose, springStep, sampleQuality } from "./hive-life";
 import { journeyPath, worldAtDepth } from "./hive-journey";
 import styles from "./hive-scene.module.css";
+import type { DiveSound } from "@/lib/dive-audio";
 
 const ASSET = "/game/bg/";
 const LAYERS = ["", "layer-01-combs", "layer-02-structure", "layer-03-honey", "layer-04-foreground"];
@@ -30,6 +31,7 @@ type Props = {
   children: ReactNode;
   carrying?: ReactNode;
   sound?: boolean;
+  onSound?(event: DiveSound, points?: number): void;
   onBiome?(zone: number): void;
 };
 
@@ -89,25 +91,13 @@ export function HiveScene(props: Props) {
     const banner = scene.querySelector<HTMLElement>("[data-zone-banner]")!;
     const bannerTitle = scene.querySelector<HTMLElement>("[data-zone-name]")!;
     const bannerDepth = scene.querySelector<HTMLElement>("[data-zone-depth]")!;
-    const flash = scene.querySelector<HTMLElement>("[data-flash]")!;
     const glow = scene.querySelector<HTMLElement>("[data-glow]")!;
     const bursts = [...scene.querySelectorAll<HTMLElement>("[data-burst]")];
     const streaks = [...scene.querySelectorAll<HTMLElement>("[data-streak]")];
     const fragments = [...scene.querySelectorAll<SVGElement>("[data-flight-fragment]")];
-    let sound: AudioContext | null = null;
     function cue(milestone: boolean, gain: number) {
       if (!inputs.current.sound) return;
-      try {
-        sound ??= new AudioContext(); void sound.resume().catch(() => {});
-        const notes = milestone ? [523, 659, 784, 1047] : gain >= 85 ? [659, 988] : [440];
-        notes.forEach((hz, i) => {
-          const oscillator = sound!.createOscillator(), volume = sound!.createGain();
-          const at = sound!.currentTime + i * 0.075;
-          oscillator.type = "triangle"; oscillator.frequency.value = hz;
-          volume.gain.setValueAtTime(0.018, at); volume.gain.exponentialRampToValueAtTime(0.001, at + 0.19);
-          oscillator.connect(volume); volume.connect(sound!.destination); oscillator.start(at); oscillator.stop(at + 0.2);
-        });
-      } catch { /* Optional sound never affects the game or camera. */ }
+      inputs.current.onSound?.(milestone ? "zone" : "arrival", gain);
     }
     const crown = scene.querySelector<HTMLElement>("[data-crown]")!;
     const random = seeded(HIVE.seed);
@@ -132,7 +122,8 @@ export function HiveScene(props: Props) {
     let travelTime = 0, duration = 0, moving = false, previousCounter = "";
     let pointerX = 0, pointerY = 0, swayX = 0, swayY = 0;
     let lastZone = zoneIndex(currentDepth), bannerStart = -100;
-    let milestoneTime = -100, burstTime = -100, zoneFrom = lastZone, impactPlayed = false;
+    let burstTime = -100, impactPlayed = false;
+    const zoneWeights = HIVE_ZONES.map((_, i) => i === lastZone ? 1 : 0);
     const requested = new Set<number>();
     const images = new Set<HTMLImageElement>();
 
@@ -323,10 +314,7 @@ export function HiveScene(props: Props) {
       }
       if (moving && reduced) { currentDepth = target; moving = false; input.onSettled(target); }
       if (moving) {
-        const milestoneAge = elapsed - milestoneTime;
-        const timeScale = milestoneAge >= 0 && milestoneAge < 0.28
-          ? 1 - 0.4 * Math.sin(milestoneAge / 0.28 * Math.PI) ** 2 : 1;
-        travelTime = Math.min(duration, travelTime + timeStep * timeScale);
+        travelTime = Math.min(duration, travelTime + timeStep);
         currentDepth = from + (target - from) * easeDive(travelTime / duration);
         if (reduced || travelTime >= duration) {
           currentDepth = target; moving = false; arrivalTime = elapsed; input.onSettled(target);
@@ -381,15 +369,17 @@ export function HiveScene(props: Props) {
       loadZone(zone);
       if (currentDepth > HIVE_ZONES[next].depth - 130 || target >= HIVE_ZONES[next].depth) loadZone(next);
       if (zone !== lastZone && input.active) {
-        zoneFrom = lastZone; lastZone = zone; bannerStart = elapsed; milestoneTime = elapsed;
-        burstTime = elapsed;
+        lastZone = zone; bannerStart = elapsed;
         bannerTitle.textContent = "ZONĂ NOUĂ: " + HIVE_ZONES[zone].name;
         bannerDepth.textContent = HIVE_ZONES[zone].depth + " cm";
-        input.onBiome?.(zone); if (!reduced) cue(true, gain);
+        input.onBiome?.(zone); cue(true, gain);
       }
-      const transition = reduced ? 1 : Math.min(1, (elapsed - milestoneTime) / 0.65);
+      // Blend from the actual current weights. A second boundary mid-fade
+      // never resets a whole layer to 100%, which caused another visible flash.
+      const transition = reduced ? 1 : 1 - Math.exp(-timeStep / .75);
       walls.forEach((wall, i) => {
-        const weight = i === zone ? transition : i === zoneFrom && transition < 1 ? 1 - transition : 0;
+        zoneWeights[i] += ((i === zone ? 1 : 0) - zoneWeights[i]) * transition;
+        const weight = zoneWeights[i];
         wall.style.opacity = String(weight * 0.7);
         palettes[i].style.opacity = String(weight);
       });
@@ -460,7 +450,7 @@ export function HiveScene(props: Props) {
       flowers.style.transform = surface.style.transform + ` rotate(${reduced ? 0 : Math.sin(elapsed * 0.35) * 0.2 + Math.sin(progress * Math.PI * 3) * velocity * 1.4}deg)`;
       rays.style.transform = `translate3d(${reduced ? 0 : Math.sin(elapsed * 0.13) * 8}px,0,0)`;
       rays.style.opacity = String(reduced ? 0.02 : 0.025 + Math.sin(elapsed * 0.22) * 0.01 + velocity*.18);
-      const zoneShade = HIVE_ZONES[zoneFrom].shade + (HIVE_ZONES[zone].shade - HIVE_ZONES[zoneFrom].shade) * transition;
+      const zoneShade = HIVE_ZONES.reduce((value, item, i) => value + item.shade * zoneWeights[i], 0);
       const darkness = zoneShade + Math.min(0.07, currentDepth / 10000);
       shade.style.opacity = String(darkness);
       vignette.style.opacity = String(0.48 + Math.min(currentDepth / 1700, 0.3) + Math.sin(elapsed * 0.3) * 0.025 + velocity*.2);
@@ -520,8 +510,6 @@ export function HiveScene(props: Props) {
       const bannerAge = elapsed - bannerStart;
       banner.style.opacity = !reduced && input.active && bannerAge < 1.4 ? String(Math.min(1, bannerAge * 12, (1.4 - bannerAge) * 5)) : "0";
       crown.style.opacity = String(zone === HIVE_ZONES.length - 1 ? 0.11 : 0);
-      const milestoneAge = elapsed - milestoneTime;
-      flash.style.opacity = String(!reduced && milestoneAge < 0.65 ? Math.sin(milestoneAge / 0.65 * Math.PI) * 0.26 : 0);
       glow.style.transform = `translate3d(${width * 0.5 - 90}px,${robotY - 70}px,0)`;
       glow.style.opacity = String(Math.min(0.45, currentDepth / 2500) + (zone === HIVE_ZONES.length - 1 ? 0.1 : 0) + (burstAge < 0.5 ? (1 - burstAge / 0.5) * 0.55 * intensity : 0));
       bursts.forEach((particle, i) => {
@@ -618,7 +606,6 @@ export function HiveScene(props: Props) {
       window.removeEventListener("pointermove", pointer);
       window.removeEventListener("resize", resize);
       document.documentElement.removeEventListener("pointerleave", leave);
-      if (sound) void sound.close().catch(() => {});
       images.forEach((img) => { img.onload = null; img.onerror = null; });
     };
   }, []);
@@ -668,7 +655,6 @@ export function HiveScene(props: Props) {
       <div className={styles.rays} data-rays />
       <div className={styles.vignette} data-vignette />
       <div className={styles.speedHaze} data-speed-haze />
-      <div className={styles.flash} data-flash />
       <div className={styles.glow} data-glow />
       {Array.from({ length: 14 }, (_, i) => <i key={i} className={styles.burst} data-burst />)}
       {Array.from({ length: 48 }, (_, i) => <i key={i} className={styles.streak} data-streak />)}
