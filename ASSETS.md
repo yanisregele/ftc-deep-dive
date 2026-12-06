@@ -110,7 +110,9 @@ Development exposes two-second rAF scheduling samples through `data-fps`,
 `data-frame-p95`, `data-slow-frames` and the decoration budget as `data-quality`.
 These include capture/resize overhead; they are not GPU timing or physical phone
 benchmarks. Production omits FPS instrumentation. Answer helpers require
-development AND `?debug=1`; normal play and production were checked without them.
+`?debug=1` plus development or an explicitly enabled `NEXT_PUBLIC_GAME_DEBUG=true`
+build. The public Pages export now enables this flag at the owner's request;
+normal links still hide the answer helpers.
 
 Current screenshots, sampled animated WebP recordings, geometry, FPS and cycle
 results: `reports/deep-dive/living-2026-12-06/`. Earlier reports are historical.

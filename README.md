@@ -11,7 +11,10 @@ codului nu actualizează automat jocul public. Pentru actualizare:
 `npm run build:pages` produce doar exportul în `out/`, ignorat în branch-ul sursă.
 Scriptul adaptează căile asset-urilor la `/ftc-deep-dive/`.
 Rularea locală prin `npm run dev` păstrează rutele normale.
-Debug cu răspunsuri: http://127.0.0.1:3000/?debug=1 — exclus din versiunea publică.
+Debug cu răspunsuri: http://127.0.0.1:3000/?debug=1 sau
+https://yanisregele.github.io/ftc-deep-dive/?debug=1 . Exportul Pages permite explicit
+acest mod; linkul fără parametru păstrează răspunsurile ascunse. Acesta nu este
+un mod privat: oricine are linkul debug îl poate folosi.
 Verificare publică: loader complet, răspuns acceptat în Clasic, Pas în Endless,
 fără erori sau avertismente în consola tabului nou.
 
@@ -50,7 +53,8 @@ mai mult din lume față de valoarea precedentă 0.8. Reglajul este în
 dependențele, apoi `npm run dev`. Deschide http://127.0.0.1:3000/ . Serverul
 ascultă pe 127.0.0.1. Rutele `/jocuri` și `/jocuri/ftc-deep-dive` folosesc același joc.
 Fără conturi, servicii externe, chei sau configurare de deploy.
-Ajutoarele cu răspunsuri apar doar în dezvoltare cu `?debug=1`.
+Ajutoarele cu răspunsuri apar cu `?debug=1` în dezvoltare și în exportul Pages,
+unde sunt permise explicit prin `NEXT_PUBLIC_GAME_DEBUG=true` la compilare.
 
 ## Date și structură
 

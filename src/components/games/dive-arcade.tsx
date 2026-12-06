@@ -104,7 +104,10 @@ export function DiveArcade({
   const counterRef = useRef<HTMLSpanElement>(null);
   const [attempts, setAttempts] = useState(0);
   const [debug, setDebug] = useState(false);
-  useEffect(() => { setDebug(process.env.NODE_ENV === "development" && new URLSearchParams(location.search).get("debug") === "1"); }, []);
+  useEffect(() => {
+    const allowed = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_GAME_DEBUG === "true";
+    setDebug(allowed && new URLSearchParams(location.search).get("debug") === "1");
+  }, []);
   const [entering, setEntering] = useState(false);
   const { ready } = useSceneAssets();
   const actionsRef = useRef(a);
