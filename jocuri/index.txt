@@ -1,0 +1,99 @@
+1:"$Sreact.fragment"
+1d:I[7123,[],"default",1]
+:HL["/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","style"]
+:HL["/ftc-deep-dive/_next/static/css/c763ea1a05b934c3.css","style"]
+2:T1060,
+@font-face{font-family:"Dive Pixel";src:url("/ftc-deep-dive/game/fonts/VT323-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Dive Display";src:url("/ftc-deep-dive/game/fonts/Jersey10-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+html,body{margin:0;min-height:100%;background:#160b05}
+.hive-game{opacity:0;visibility:hidden;transition:opacity .5s ease}
+.hive-game[data-revealed="true"]{opacity:1;visibility:visible}
+.hive-loader{position:fixed;inset:0;z-index:2147480000;display:grid;place-items:center;overflow:hidden;padding:32px 24px;color:#fff0c7;background:radial-gradient(ellipse at 50% 40%,#663a13 0%,#301a0b 48%,#160b05 100%);font-family:"Dive Pixel",ui-monospace,monospace;text-align:center;opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s .5s}
+.hive-loader[data-phase="ready"]{opacity:0;visibility:hidden;pointer-events:none}
+.hive-loader-content{position:relative;width:min(380px,100%);z-index:1}
+.hive-loader-kicker{font:400 18px/1.2 "Dive Pixel",ui-monospace,monospace;letter-spacing:5px;margin:0 0 34px;color:#e3ba73}
+.hive-loader-robot{width:100px;height:95px;margin:0 auto 22px;filter:drop-shadow(0 6px #180a0a);animation:hive-loader-bob 2.2s ease-in-out infinite}
+.hive-loader-robot svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+.hive-loader h1{font:400 clamp(46px,8vw,68px)/1 "Dive Display",ui-monospace,monospace;letter-spacing:5px;margin:0 0 16px;color:#fff2cf;text-shadow:3px 3px #24100a}
+.hive-loader-status{font-size:21px;line-height:1.3;margin:0 0 22px;min-height:28px;color:#f8deb1}
+.hive-loader-progress{appearance:none;display:block;width:100%;height:16px;border:2px solid #9a6b30;border-radius:0;padding:2px;background:#1c120d;overflow:hidden}
+.hive-loader-progress::-webkit-progress-bar{background:#1c120d}
+.hive-loader-progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#ffcf75 0 11px,#a9712d 11px 14px);transition:width .18s ease}
+.hive-loader-progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#ffcf75 0 11px,#a9712d 11px 14px)}
+.hive-loader-count{display:flex;justify-content:space-between;font:400 18px/1 "Dive Pixel",ui-monospace,monospace;color:#e3ba73;margin:10px 0 0}
+.hive-loader-foot{font-size:17px;line-height:1.3;color:#c5a77e;margin:32px 0 0}
+.hive-loader-error p{font-size:18px;line-height:1.3;color:#f8d5b9;margin:22px 0 14px}
+.hive-loader-error button{appearance:none;width:100%;min-height:48px;padding:10px 18px;border:2px solid #f7bd61;border-bottom:5px solid #9d5c28;border-radius:0;background:#ffcd75;color:#28180e;font:400 23px/1 "Dive Pixel",ui-monospace,monospace;cursor:pointer}
+.hive-loader-error button:hover{background:#ffe5a7}
+.hive-loader-error button:focus-visible{outline:3px solid #fff4d6;outline-offset:5px}
+.hive-loader-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hive-loader-art i{position:absolute;width:clamp(90px,18vw,220px);aspect-ratio:1;background:#a9712d;opacity:.13;clip-path:polygon(25% 0,75% 0,75% 10%,90% 10%,90% 25%,100% 25%,100% 75%,90% 75%,90% 90%,75% 90%,75% 100%,25% 100%,25% 90%,10% 90%,10% 75%,0 75%,0 25%,10% 25%,10% 10%,25% 10%)}
+.hive-loader-art i::after{content:"";position:absolute;inset:8px;background:#301a0b;clip-path:inherit}
+.hive-loader-art i:nth-child(1){left:-3%;top:9%}.hive-loader-art i:nth-child(2){left:8%;top:48%}.hive-loader-art i:nth-child(3){left:-4%;bottom:-3%}.hive-loader-art i:nth-child(4){right:-3%;top:9%}.hive-loader-art i:nth-child(5){right:8%;top:48%}.hive-loader-art i:nth-child(6){right:-4%;bottom:-3%}
+@keyframes hive-loader-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media(max-height:550px){.hive-loader{padding:18px}.hive-loader-kicker{margin-bottom:14px}.hive-loader-robot{width:64px;height:61px;margin-bottom:12px}.hive-loader h1{font-size:44px;margin-bottom:10px}.hive-loader-status{font-size:18px;margin-bottom:12px}.hive-loader-foot{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.hive-loader-robot{animation:none}.hive-game,.hive-loader{transition:none}.hive-loader-progress::-webkit-progress-value{transition:none}}
+19:X
+1a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L1b","p":false,"v":null}}]]
+17:[["children",{"s":"jocuri","h":512,"d":{"r":"$L18","p":false,"v":"$19"},"c":"$Q1a"}]]
+0:{"P":null,"c":["","jocuri",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ro","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]]}],"$L16"]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":"$L1c","p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"ZJXxh5vcJu8lpk0MKMK2R"}
+1e:"static/chunks/app/layout-69c1dcc5703a5b77.js"
+1f:I[9576,["177","$1e"],"SceneAssetGate"]
+20:I[7121,[],""]
+21:I[4581,[],""]
+22:"static/chunks/744-6188dc38c4ce89c1.js"
+23:"static/chunks/112-9e5ae7b6540db51d.js"
+24:"static/chunks/app/jocuri/page-d8dc6edba6afc976.js"
+25:I[628,["744","$22","112","$23","5","$24"],"DeepDive"]
+26:I[484,[],"OutletBoundary"]
+27:"$Sreact.suspense"
+29:"ViewportBoundary"
+2a:I[484,[],"$29"]
+2c:"MetadataBoundary"
+2d:I[484,[],"$2c"]
+:HL["/ftc-deep-dive/game/bg/layer-00-sky.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/layer-01-combs.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/layer-02-structure.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/layer-03-honey.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/layer-04-foreground.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/surface-meadow.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/surface-flowers.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/bee-flap.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/pollen.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/honey-drop.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/cell-shine.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-00-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-01-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-02-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-03-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-04-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/zone-05-wall.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/fonts/VT323-Regular.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
+:HL["/ftc-deep-dive/game/fonts/Jersey10-Regular.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
+3:["$","link","/ftc-deep-dive/game/bg/layer-00-sky.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/layer-00-sky.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+4:["$","link","/ftc-deep-dive/game/bg/layer-01-combs.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/layer-01-combs.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+5:["$","link","/ftc-deep-dive/game/bg/layer-02-structure.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/layer-02-structure.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+6:["$","link","/ftc-deep-dive/game/bg/layer-03-honey.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/layer-03-honey.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+7:["$","link","/ftc-deep-dive/game/bg/layer-04-foreground.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/layer-04-foreground.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+8:["$","link","/ftc-deep-dive/game/bg/surface-meadow.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/surface-meadow.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+9:["$","link","/ftc-deep-dive/game/bg/surface-flowers.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/surface-flowers.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+a:["$","link","/ftc-deep-dive/game/bg/bee-flap.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/bee-flap.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+b:["$","link","/ftc-deep-dive/game/bg/pollen.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/pollen.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+c:["$","link","/ftc-deep-dive/game/bg/honey-drop.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/honey-drop.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+d:["$","link","/ftc-deep-dive/game/bg/cell-shine.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/cell-shine.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+e:["$","link","/ftc-deep-dive/game/bg/zone-00-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-00-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+f:["$","link","/ftc-deep-dive/game/bg/zone-01-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-01-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+10:["$","link","/ftc-deep-dive/game/bg/zone-02-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-02-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+11:["$","link","/ftc-deep-dive/game/bg/zone-03-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-03-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+12:["$","link","/ftc-deep-dive/game/bg/zone-04-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-04-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+13:["$","link","/ftc-deep-dive/game/bg/zone-05-wall.webp",{"rel":"preload","href":"/ftc-deep-dive/game/bg/zone-05-wall.webp","as":"image","type":"image/webp","crossOrigin":"$undefined"}]
+14:["$","link","/ftc-deep-dive/game/fonts/VT323-Regular.ttf",{"rel":"preload","href":"/ftc-deep-dive/game/fonts/VT323-Regular.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
+15:["$","link","/ftc-deep-dive/game/fonts/Jersey10-Regular.ttf",{"rel":"preload","href":"/ftc-deep-dive/game/fonts/Jersey10-Regular.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
+16:["$","body",null,{"children":["$","$L1f",null,{"children":["$","$L20",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L21",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
+18:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L21",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+1b:["$","$1","c",{"children":[["$","$L25",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/c763ea1a05b934c3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L26",null,{"children":["$","$27",null,{"name":"Next.MetadataOutlet","children":"$@28"}]}]]}]
+1c:["$","$1","h",{"children":[null,["$","$L2a",null,{"children":"$L2b"}],["$","$L2d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$27",null,{"name":"Next.Metadata","children":"$L2e"}]}],null]}],null]}]
+19:C
+2b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+28:null
+2e:[["$","title","0",{"children":"FTC Deep Dive | BIOBUZZ"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]

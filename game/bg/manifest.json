@@ -1,0 +1,98 @@
+[
+  {
+    "file": "layer-00-sky.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 80598
+  },
+  {
+    "file": "layer-01-combs.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 30900
+  },
+  {
+    "file": "layer-02-structure.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 35048
+  },
+  {
+    "file": "layer-03-honey.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 25820
+  },
+  {
+    "file": "layer-04-foreground.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 12302
+  },
+  {
+    "file": "surface-meadow.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 13916
+  },
+  {
+    "file": "surface-flowers.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 11204
+  },
+  {
+    "file": "zone-00-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 45246
+  },
+  {
+    "file": "zone-01-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 38236
+  },
+  {
+    "file": "zone-02-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 41668
+  },
+  {
+    "file": "zone-03-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 39022
+  },
+  {
+    "file": "zone-04-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 30660
+  },
+  {
+    "file": "zone-05-wall.webp",
+    "width": 3072,
+    "height": 2048,
+    "bytes": 41526
+  },
+  {
+    "file": "pollen.webp",
+    "width": 6,
+    "height": 6,
+    "bytes": 60
+  },
+  {
+    "file": "honey-drop.webp",
+    "width": 10,
+    "height": 14,
+    "bytes": 88
+  },
+  {
+    "file": "cell-shine.webp",
+    "width": 14,
+    "height": 14,
+    "bytes": 78
+  }
+]
