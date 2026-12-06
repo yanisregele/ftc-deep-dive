@@ -36,13 +36,13 @@ html,body{margin:0;min-height:100%;background:#160b05}
 19:X
 1a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L1b","p":false,"v":null}}]]
 17:[["children",{"s":"jocuri","h":512,"d":{"r":"$L18","p":false,"v":"$19"},"c":"$Q1a"}]]
-0:{"P":null,"c":["","jocuri",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ro","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]]}],"$L16"]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":"$L1c","p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"h4Iu-D_ed7Wv0aq7IVttj"}
+0:{"P":null,"c":["","jocuri",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ro","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]]}],"$L16"]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":"$L1c","p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"n8YzbszWKNIvTiR-r7vSC"}
 1e:"static/chunks/app/layout-69c1dcc5703a5b77.js"
 1f:I[9576,["177","$1e"],"SceneAssetGate"]
 20:I[7121,[],""]
 21:I[4581,[],""]
 22:"static/chunks/744-6188dc38c4ce89c1.js"
-23:"static/chunks/112-7aa78d26ceba70af.js"
+23:"static/chunks/112-fc4808c524cf7b2a.js"
 24:"static/chunks/app/jocuri/page-d8dc6edba6afc976.js"
 25:I[628,["744","$22","112","$23","5","$24"],"DeepDive"]
 26:I[484,[],"OutletBoundary"]

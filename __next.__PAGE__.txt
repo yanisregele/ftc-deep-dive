@@ -1,6 +1,6 @@
 2:"$Sreact.fragment"
 3:"static/chunks/744-6188dc38c4ce89c1.js"
-4:"static/chunks/112-7aa78d26ceba70af.js"
+4:"static/chunks/112-fc4808c524cf7b2a.js"
 5:"static/chunks/app/page-1639030324e35e23.js"
 6:I[628,["744","$3","112","$4","974","$5"],"DeepDive"]
 7:I[484,[],"OutletBoundary"]
@@ -12,7 +12,7 @@ f:I[484,[],"$e"]
 :HL["/ftc-deep-dive/_next/static/css/c763ea1a05b934c3.css","style"]
 b:X
 1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L6",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/c763ea1a05b934c3.css","precedence":"next"}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],"p":"$@a","v":null,"s":"$b"}}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$8",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FTC Deep Dive | BIOBUZZ"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]}]}],null]}],null]}],"p":"$@10","v":null,"s":"$b"}},"a":"$@11","u":"$@12","b":"h4Iu-D_ed7Wv0aq7IVttj"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$8",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"FTC Deep Dive | BIOBUZZ"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]}]}],null]}],null]}],"p":"$@10","v":null,"s":"$b"}},"a":"$@11","u":"$@12","b":"n8YzbszWKNIvTiR-r7vSC"}
 9:null
 12:true
 b:300
