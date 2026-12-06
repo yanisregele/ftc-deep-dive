@@ -320,7 +320,7 @@ export function DiveArcade({
           <>
             <section className={styles.prompt} aria-labelledby="current-question">
                 {debug && (
-                  <details className={styles.debugAnswers} aria-label="Răspunsuri pentru debug">
+                  <details open className={styles.debugAnswers} aria-label="Răspunsuri pentru debug">
                     <summary>Răspunsuri pentru verificare</summary>
                     <strong>DEBUG · RĂSPUNSURI ACCEPTATE</strong>
                     <div>
