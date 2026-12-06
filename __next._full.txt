@@ -34,13 +34,13 @@ html,body{margin:0;min-height:100%;background:#160b05}
 @media(max-height:550px){.hive-loader{padding:18px}.hive-loader-kicker{margin-bottom:14px}.hive-loader-robot{width:64px;height:61px;margin-bottom:12px}.hive-loader h1{font-size:44px;margin-bottom:10px}.hive-loader-status{font-size:18px;margin-bottom:12px}.hive-loader-foot{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.hive-loader-robot{animation:none}.hive-game,.hive-loader{transition:none}.hive-loader-progress::-webkit-progress-value{transition:none}}
 17:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L18","p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ro","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]]}],"$L16"]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":"$L19","p":false,"v":null}},"m":"$undefined","G":["$1a",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"ZJXxh5vcJu8lpk0MKMK2R"}
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ro","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]]}],"$L16"]}]]}],"p":false,"v":null},"c":"$Q17"},"h":{"r":"$L19","p":false,"v":null}},"m":"$undefined","G":["$1a",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"h4Iu-D_ed7Wv0aq7IVttj"}
 1b:"static/chunks/app/layout-69c1dcc5703a5b77.js"
 1c:I[9576,["177","$1b"],"SceneAssetGate"]
 1d:I[7121,[],""]
 1e:I[4581,[],""]
 1f:"static/chunks/744-6188dc38c4ce89c1.js"
-20:"static/chunks/112-9e5ae7b6540db51d.js"
+20:"static/chunks/112-7aa78d26ceba70af.js"
 21:"static/chunks/app/page-1639030324e35e23.js"
 22:I[628,["744","$1f","112","$20","974","$21"],"DeepDive"]
 23:I[484,[],"OutletBoundary"]
