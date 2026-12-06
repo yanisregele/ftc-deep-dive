@@ -13,7 +13,7 @@
 }
 .world { position: absolute; transform-origin: 50% 50%; transform: scale(var(--camera-zoom)); will-change: transform; }
 .ground { position:absolute; top:0; left:0; width:100%; z-index:2; mask-image:linear-gradient(#000 0 68%,transparent); }
-.ground svg { display:block; width:100%; height:100%; shape-rendering:crispEdges; }
+.ground svg { display:block; width:100%; height:100%; shape-rendering:crispEdges; image-rendering:pixelated; }
 .meadow { position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(#8b9945 0 14%,#7d8f39 14% 34%,#71852d 34% 62%,#62782a 62% 100%); mask-image: linear-gradient(transparent, #000 12%); }
 .meadow::after { content: ""; position: absolute; inset: 12% 0 0; opacity: .35; background: repeating-linear-gradient(90deg, transparent 0 9px,#adc05d 9px 13px,transparent 13px 41px,#435e24 41px 45px,transparent 45px 71px); mask-image: repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 14px,#000 14px 21px,transparent 21px 47px); }
 .contactShadow { position: absolute; top: 0; left: 0; height: 13px; background: #30270cb8; clip-path: polygon(8% 0,92% 0,100% 30%,100% 70%,92% 100%,8% 100%,0 70%,0 30%); z-index: 2; }
