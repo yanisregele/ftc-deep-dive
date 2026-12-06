@@ -1,5 +1,5 @@
 :HL["/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","style"]
-:HL["/ftc-deep-dive/_next/static/css/20ac7485d98612bf.css","style"]
+:HL["/ftc-deep-dive/_next/static/css/03702fd36bb13cdd.css","style"]
 :HL["/ftc-deep-dive/game/bg/layer-00-sky.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/layer-01-combs.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/layer-02-structure.webp","image",{"type":"image/webp"}]
@@ -22,4 +22,4 @@
 :HL["/ftc-deep-dive/game/fonts/VT323-Regular.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/ftc-deep-dive/game/fonts/Jersey10-Regular.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"KeLoFZOlPwcsouQch_x8f","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"SAgK01DeccxGZR6kqPG6K","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
