@@ -1,5 +1,5 @@
 :HL["/ftc-deep-dive/_next/static/css/738cb3e524e4baab.css","style"]
-:HL["/ftc-deep-dive/_next/static/css/c763ea1a05b934c3.css","style"]
+:HL["/ftc-deep-dive/_next/static/css/20ac7485d98612bf.css","style"]
 :HL["/ftc-deep-dive/game/bg/layer-00-sky.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/layer-01-combs.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/layer-02-structure.webp","image",{"type":"image/webp"}]
@@ -11,6 +11,8 @@
 :HL["/ftc-deep-dive/game/bg/pollen.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/honey-drop.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/cell-shine.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/soil-v2.webp","image",{"type":"image/webp"}]
+:HL["/ftc-deep-dive/game/bg/bee-body-v2.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/zone-00-wall.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/zone-01-wall.webp","image",{"type":"image/webp"}]
 :HL["/ftc-deep-dive/game/bg/zone-02-wall.webp","image",{"type":"image/webp"}]
@@ -22,4 +24,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"ftc-deep-dive","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"jocuri","h":64,"c":"$Q2"}]]
-0:{"b":"n8YzbszWKNIvTiR-r7vSC","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"KeLoFZOlPwcsouQch_x8f","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
