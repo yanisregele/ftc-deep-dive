@@ -5,3 +5,10 @@ out/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+
+# Local generated QA evidence; source art and tracked provenance remain versioned.
+/reports/deep-dive/journey-2026-12-05/
+/reports/deep-dive/deep-2026-12-06/
+/reports/deep-dive/living-2026-12-06/
+/reports/deep-dive/colony-2026-12-06/
+/reports/deep-dive/surface-inspect.png

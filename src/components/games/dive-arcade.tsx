@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type RefObjec
 import { useReducedMotion } from "framer-motion";
 import { Battery, Volume2, VolumeX, CircleHelp, X, Download, Maximize, Minimize } from "lucide-react";
 import { HiveScene } from "./hive-scene";
+import { useSceneAssets } from "./scene-asset-gate";
+import { HIVE_ZONES } from "./hive-scene-config";
 import {
   TIERS,
   examples,
@@ -55,7 +57,7 @@ function PixelRobot() {
       <path d="M9 8h22v3h3v14h-3v5H9v-5H6V11h3z" fill="#ff617f" />
       <path d="M9 8h22v3H9zM6 11h4v11H6z" fill="#ffb9b8" />
       <path d="M11 12h18v10H11z" fill="#072e42" />
-      <path d="M13 14h5v4h-5zm9 0h5v4h-5z" fill="#88f6ee" />
+      <g data-robot-eyes><path d="M13 14h5v4h-5zm9 0h5v4h-5z" fill="#88f6ee" /></g>
       <path d="M15 24h10v3H15z" fill="#c62c68" />
       <path d="M0 19h5v9H0zm35 0h5v9h-5z" fill="#65dbe7" />
       <path d="M5 32h30v3H5zm3 3h4v3H8zm20 0h4v3h-4z" fill="#a6d7dc" />
@@ -100,6 +102,16 @@ export function DiveArcade({
   const sourceDialog = useRef<HTMLDialogElement>(null);
   const pageRef = useRef<HTMLElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [debug, setDebug] = useState(false);
+  useEffect(() => { setDebug(process.env.NODE_ENV === "development" && new URLSearchParams(location.search).get("debug") === "1"); }, []);
+  const [entering, setEntering] = useState(false);
+  const { ready } = useSceneAssets();
+  const actionsRef = useRef(a);
+  useEffect(() => { actionsRef.current = a; });
+  const entered = useCallback(() => { setEntering(false); actionsRef.current.start(); }, []);
+  function begin() { if (ready && !entering) { a.menu(); setSettledDepth(0); setEntering(true); } }
+  function menu() { setEntering(false); a.menu(); }
   const [biome, setBiome] = useState(0);
   const reachedBiome = useCallback((zone: number) => setBiome(zone), []);
   const [settledDepth, setSettledDepth] = useState(0);
@@ -149,13 +161,20 @@ export function DiveArcade({
     <main ref={pageRef} className={styles.page} lang="ro" data-biobuzz>
       <section
         className={`${styles.scene} ${s ? styles.inGame : ""} ${results ? styles.finished : ""}`}
-        data-state={s?.phase ?? "menu"}
+        data-state={entering ? "entering" : s?.phase ?? "menu"}
         data-question-id={m.question?.id}
         aria-label="FTC Deep Dive"
       >
         <HiveScene
           depth={score}
           active={!!s}
+          entering={entering}
+          onEntered={entered}
+          gains={s?.rounds.map(round => round.points) ?? []}
+          waiting={playing}
+          round={s?.rounds.length ?? 0}
+          urgent={playing && m.seconds <= 5}
+          refusal={m.notice.startsWith("Nu găsesc") ? `${attempts}:${m.notice}` : ""}
           record={m.record}
           sound={m.sound}
           onBiome={reachedBiome}
@@ -176,11 +195,11 @@ export function DiveArcade({
           <div className={styles.scoreBox}>
             <span>{s ? "ADÂNCIME" : "RECORD"}</span>
             <strong>
-              <span ref={counterRef}>0</span>
+              <span key={s ? "session" : "record"} ref={counterRef}>{s ? 0 : m.record}</span>
               <small>{s ? "cm" : "pct"}</small>
             </strong>
-            {s && <div className={styles.biomeBadges} aria-label={`${biome + 1} din 4 zone descoperite`}>
-              {[0, 1, 2, 3].map((index) => <i key={index} data-earned={index <= biome}>⬡</i>)}
+            {s && <div className={styles.biomeBadges} aria-label={`${biome + 1} din ${HIVE_ZONES.length} zone descoperite`}>
+              {HIVE_ZONES.map((_, index) => <i key={index} data-earned={index <= biome}>⬡</i>)}
             </div>}
           </div>
           {s && (
@@ -228,8 +247,8 @@ export function DiveArcade({
                 {fullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
               </button>
             )}
-            {s ? (
-              <button className={`daisy-btn ${styles.quit}`} onClick={a.menu}>
+            {s || entering ? (
+              <button className={`daisy-btn ${styles.quit}`} onClick={menu}>
                 MENIU
               </button>
             ) : (
@@ -246,14 +265,14 @@ export function DiveArcade({
 
         {!s && (
           <>
-            <div className={styles.title}>
+            <div className={styles.title} aria-hidden={entering}>
               <span className={styles.ftc}>FTC · BIOBUZZ</span>
               <h1>DEEP DIVE</h1>
               <p>
                 {m.mode === "classic" ? "EXPLOREAZĂ ADÂNCUL STUPULUI" : "TOT MAI ADÂNC ÎN STUP"}
               </p>
             </div>
-            <div className={styles.menu}>
+            <div className={styles.menu} inert={entering} aria-hidden={entering}>
               <div className={styles.modeTabs} role="group" aria-label="Mod de joc">
                 <button
                   className="daisy-btn"
@@ -272,9 +291,10 @@ export function DiveArcade({
               </div>
               <button
                 className={`daisy-btn ${styles.pinkButton} ${styles.begin}`}
-                onClick={a.start}
+                onClick={begin}
+                disabled={!ready || entering}
               >
-                ▼ ÎNCEPE COBORÂREA ▼
+                {ready ? "▼ ÎNCEPE COBORÂREA ▼" : "SE PREGĂTEȘTE STUPUL…"}
               </button>
               <button
                 className={`daisy-btn ${styles.navyButton}`}
@@ -291,11 +311,14 @@ export function DiveArcade({
           </>
         )}
 
+        {entering && <p className={styles.entryStatus} role="status">Intrăm în stup… <span>Cronometrul începe când poți scrie.</span></p>}
+
         {playing && m.question && (
           <>
             <section className={styles.prompt} aria-labelledby="current-question">
-                {process.env.NODE_ENV === "development" && (
-                  <aside className={styles.debugAnswers} aria-label="Răspunsuri pentru debug">
+                {debug && (
+                  <details className={styles.debugAnswers} aria-label="Răspunsuri pentru debug">
+                    <summary>Răspunsuri pentru verificare</summary>
                     <strong>DEBUG · RĂSPUNSURI ACCEPTATE</strong>
                     <div>
                       {[...m.question.answers].sort((a, b) => b.points - a.points).map((answer) => (
@@ -309,14 +332,14 @@ export function DiveArcade({
                         </button>
                       ))}
                     </div>
-                  </aside>
+                  </details>
                 )}
               <span className={styles.category}>{m.question.category}</span>
               <h2 id="current-question">{m.question.translation}</h2>
               <p id="answer-hint">{m.question.hint}</p>
               {m.question.season && <span className={styles.season}>{m.question.season}</span>}
             </section>
-            <form className={styles.answerDock} onSubmit={a.submit}>
+            <form className={styles.answerDock} onSubmit={event => { setAttempts(value => value + 1); a.submit(event); }}>
               <div
                 className={`${styles.timer} ${m.seconds <= 5 ? styles.urgent : ""}`}
                 role="timer"
@@ -491,13 +514,13 @@ export function DiveArcade({
               </label>
             )}
             <div className={styles.resultButtons}>
-              <button className={`daisy-btn ${styles.pinkButton}`} onClick={a.start}>
+              <button className={`daisy-btn ${styles.pinkButton}`} onClick={begin}>
                 REJOACĂ
               </button>
               <button className={`daisy-btn ${styles.navyButton}`} onClick={a.copyResult}>
                 {m.copy === "copied" ? "COPIAT" : "COPIAZĂ"}
               </button>
-              <button className={`daisy-btn ${styles.navyButton}`} onClick={a.menu}>
+              <button className={`daisy-btn ${styles.navyButton}`} onClick={menu}>
                 MENIU
               </button>
             </div>
@@ -522,7 +545,6 @@ export function DiveArcade({
             <Download size={12} />
             <span>REFUZURI {m.rejectedCount}</span>
           </button>
-          <span>ALPHABIT · RARITATE ESTIMATĂ</span>
         </div>
       </section>
       <dialog ref={help} className={styles.dialog}>

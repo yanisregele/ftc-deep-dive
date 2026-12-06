@@ -1,5 +1,16 @@
 # BIOBUZZ scenery
 
+Latest visual revision (6 December 2026): the cottage bitmap is retained, with
+its floating shelf clipped from the composition. Original SVG soil, roots and
+stones share its ground plane and mask a widening underground cavern. Original
+illustrated comb plates are enlarged; `ZoneRelics` adds reservoirs, nursery
+cells, pollen jars, bioluminescent fungi and a royal arch. `hive-colony.ts` and
+`BeeArt` replace fixed bee paths with six species and ten randomized behaviours.
+The original bee sheet is retained. No new raster generation or dependencies.
+Eight presentation zones now include pollen at 420 cm; scoring is unchanged.
+Current local QA: `reports/deep-dive/colony-2026-12-06/`. It is generated evidence
+and excluded from the requested GitHub checkpoint; earlier notes below are historical.
+
 Original art direction: `src/content/games/media/deep-dive-hive.webp` (retained).
 The new artwork follows its amber wax cells, timber braces, flowers, chunky bees,
 limited colors and square dithering. No Krillion assets, video, GIF, remote URLs,
@@ -63,52 +74,43 @@ are loaded only when the camera approaches their threshold. The five shared
 plates are needed immediately for parallax; there are no duplicate per-zone
 foreground downloads.
 
-## Refinement tuning and behavior
+## Camera and living world — 6 December 2026
 
-All presentation tuning is in `src/components/games/hive-scene-config.ts`.
-No rule, scoring, answer-bank, storage or game-controller change is required.
+The single framing control is `CAMERA_ZOOM = 0.5` in
+`src/components/games/hive-scene-config.ts`. The previous value was 0.8:
+objects occupy 62.5% of their previous width, revealing 60% more world.
+`WORLD_BOUNDS = 1.12 / CAMERA_ZOOM` supplies overscan during rare falls.
 
-| Constant | Default | Effect |
-| --- | --- | --- |
-| SCENE_DENSITY | 0.5 | Scales ambient counts, edge opacity and prop occupancy. |
-| ANIMATION_INTENSITY | 1.0 | Dive reactions / shake / trail amplitude; intended range 0–1.5. |
-| ROBOT_START_Y / ROBOT_MAX_Y | 0.15 / 0.70 | Screen height fraction during a dive; the final camera recovery settles above feedback. |
-| FALL_MIN_MS / FALL_MAX_MS | 1200 / 3500 | Duration from 10 to 100 points, with a brief milestone slowdown. |
-| FALL_EASING | quintic smootherstep | Shared score-space camera/counter/ruler easing with zero velocity and acceleration at both ends. |
-| FALL_HOP_END / FALL_PEAK_AT | .10 / .70 | Anticipation and plunge phase boundaries; continuous velocity into the soft recovery. |
-| BIOME_THRESHOLDS | 0 / 150 / 350 / 550 | Meadow, upper comb, honey chamber, queen. |
-| HIVE.layerSpeeds | .15 / .35 / .6 / .9 / 1.3 | Five reusable parallax plates, driven directly by the exact interpolated depth. |
-| HIVE.viewportCm | 520 | Visible world height in centimeters; lower values make camera travel more pronounced. |
-| HIVE.beeCount / mobileBeeCount | 4 / 3 | Derived from base 8 / 6 times density. |
-| HIVE.pollenCount / mobilePollenCount | 16 / 8 | Derived from base 32 / 16 times density. |
-| HIVE.seed | 19120 | Reproducible bounded paths, no per-frame randomness. |
+| Setting | Current value |
+| --- | --- |
+| Entry | 2800 ms after all 19 resources load/decode; timer starts on completion |
+| Descent | 1000–4000 ms; quintic acceleration and braking |
+| Distances | 10/15/30/60/85/100 points = .5/.8/1.5/3/4.5/6 viewport heights |
+| Parallax | .24/.48/.76/1/1.28 plus four landscape planes and three cell planes |
+| Robot | 48 px; 60 px from 1600 px viewport width; varying idle, spring tilt, gaze, reactions, thrusters |
+| Zones | Meadow, entrance 0, upper comb 100, honey 240, nursery 360, deep 480, queen 620 cm |
+| Quality | Three automatic effect budgets, with reduction/recovery hysteresis |
 
-The central 50% is clear of bee paths and high-contrast hive details. Existing
-plates retain their complete silhouettes with restrained layer opacity and only
-a horizontal fade at their inner edge. Vertical stripe masks were removed because
-they cut cells/planks and did not share the artwork's tile period. The pixel source
-and pixel grid are unchanged. No new generated images are needed. The surface
-uses cover scaling on portrait screens, so no cyan fallback rectangle is exposed
-under the artwork. Warm base palettes and depth lighting crossfade together.
-Four active biome palettes reuse wall exports 00, 02, 03 and 05. The two unused
-legacy wall exports are not requested by the game. A biome never swaps art before
-its exact threshold; only the next palette is preloaded ahead of the crossing.
+`hive-journey.ts` separates physical distance from unchanged scoring and retains
+cumulative Endless travel. Camera sway and landing impact are bounded offsets.
+Zero points add no distance. A zero-area resize is ignored.
+`hive-life.ts` owns springs, varying idle and automatic decoration budgets.
+`hive-scenery.tsx` is an original reusable SVG symbol atlas: clouds, trees, bushes,
+flowers, grass, butterflies and layered cells. Honey/nursery motifs crossfade.
+Mobile cells stay smaller and away from the character. No new dependencies,
+downloads or modifications to the original raster plates.
 
-A single visibility-aware rAF owns transforms and opacity. Scene dimensions are
-set on resize; palette opacity changes only during a milestone. Big falls add a short
-trail, pixel burst, 250 ms shake, speed lines, stretched particles and a glow;
-small falls stay quiet. Existing Romanian rarity names and scoring tiers are
-preserved. WebAudio cues respect the user's sound switch and fail gracefully.
+One visibility-aware requestAnimationFrame loop updates transforms and opacity.
+Only springs cap their step; journeys use real elapsed time, so slow frames do
+not multiply the intended duration. Hidden tabs pause visual motion; the existing
+absolute gameplay deadline continues. Reduced motion draws directly and sleeps.
+Optional procedural WebAudio cues remain synchronized with falls and milestones.
 
-At a threshold the renderer slows briefly, crossfades for 650 ms, flashes a honey
-wipe, shows "ZONĂ NOUĂ" for at most 1.4 seconds, and updates the HUD badge count.
-Reduced motion snaps directly to score and badges with no idle rAF or polling.
-Hidden tabs stop the loop; returning excludes hidden time from animation.
+Development exposes two-second rAF scheduling samples through `data-fps`,
+`data-frame-p95`, `data-slow-frames` and the decoration budget as `data-quality`.
+These include capture/resize overhead; they are not GPU timing or physical phone
+benchmarks. Production omits FPS instrumentation. Answer helpers require
+development AND `?debug=1`; normal play and production were checked without them.
 
-Endless reuses the queen biome after 550 cm with bounded tile offsets and no
-additional biome allocations. The camera initializes from the provided score;
-this does not add session persistence.
-
-Screenshots: `reports/deep-dive/refinement-shots/`, at 0, 100, 300 and 600 cm,
-1440 × 810 desktop and 390 × 844 phone. The temporary capture receiver is removed
-before the production build. See `reports/deep-dive/refinement-check.md`.
+Current screenshots, sampled animated WebP recordings, geometry, FPS and cycle
+results: `reports/deep-dive/living-2026-12-06/`. Earlier reports are historical.

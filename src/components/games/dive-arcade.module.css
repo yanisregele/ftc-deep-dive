@@ -1,10 +1,12 @@
 @font-face {
   font-family: "Dive Pixel";
-  src: url("../../content/games/media/VT323-Regular.ttf") format("truetype");
+  src: url("/game/fonts/VT323-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
+.entryStatus { position: absolute; z-index: 10; bottom: 11%; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); text-align: center; color: #fff3cf; font: 24px/1.3 "Dive Pixel", monospace; text-shadow: 2px 2px #281608; }
+.entryStatus span { display: block; font-size: 18px; }
 .debugAnswers {
   margin: -4px 0 14px;
   padding-bottom: 10px;
@@ -22,7 +24,7 @@
 .debugAnswers b { color: #ffd778; font-weight: 400; margin-left: 4px; }
 @font-face {
   font-family: "Dive Display";
-  src: url("../../content/games/media/Jersey10-Regular.ttf") format("truetype");
+  src: url("/game/fonts/Jersey10-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -1342,4 +1344,101 @@
   .menu > .navyButton { min-height: 28px; }
   .menu > p { font-size: 9px; }
   .feedback { top: 30%; max-height: calc(70% - 92px - env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Controls stay anchored while the illustrated world travels. */
+.scene { overflow: clip; }
+.scene :global(.daisy-btn), .dialog :global(.daisy-btn) { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color .18s, opacity .2s; }
+.scene button:disabled { opacity: .6; cursor: wait; }
+.title, .menu { transition: opacity .32s ease, translate .65s cubic-bezier(.22,1,.36,1); }
+.scene[data-state="entering"] .title { opacity: 0; translate: 0 -18px; }
+.scene[data-state="entering"] .menu { opacity: 0; translate: 0 22px; pointer-events: none; }
+.title { top: 7.5%; }
+.title h1 { font-size: clamp(66px, 7.5cqw, 108px); letter-spacing: 5px; }
+.title > p { display: inline-block; font-size: 18px; letter-spacing: 2px; padding: 7px 15px; margin-top: 16px; background: #16252de8; border: 1px solid #d5bd85; color: #fff2ce; text-shadow: none; }
+.ftc { color: #133242; font-size: 24px; letter-spacing: 8px; text-shadow: 1px 1px #fff5d5; }
+.menu { bottom: 8%; gap: 12px; width: min(440px, calc(100% - 40px)); }
+.menu > p { font-size: 15px; line-height: 1.3; letter-spacing: .5px; background: #25180dcc; padding: 6px; }
+.begin { min-height: 58px !important; font-size: 24px !important; letter-spacing: 2px !important; }
+.modeTabs :global(.daisy-btn) { min-height: 44px; font-size: 21px; }
+.hud :global(.daisy-btn) { min-height: 44px; font-size: 16px; }
+.iconButton { width: 44px; }
+.iconButton svg { width: 20px; height: 20px; }
+.quit { min-width: 66px; }
+.scoreBox { border-radius: 2px; min-width: 104px; padding: 10px 12px; }
+.scoreBox > span { font-size: 14px; letter-spacing: 2px; }
+.scoreBox strong { font-size: 35px; }
+.scoreBox small { font-size: 21px; }
+.roundBox { font-size: 16px; min-width: 110px; border-radius: 2px; padding: 10px; }
+.biomeBadges { font-size: 13px; gap: 3px; }
+.air > span, .air b { font-size: 15px; }
+.prompt { top: 48%; width: min(600px, calc(100% - 100px)); max-height: 31%; padding: 21px 24px; background: #101f29f5; border-color: #9c855c; border-radius: 0; box-shadow: 0 5px 0 #120e0b66; animation: panel-arrive .32s ease both; }
+.prompt h2 { font-size: 32px; line-height: 1.13; }
+.prompt p { font-size: 18px; line-height: 1.3; letter-spacing: .2px; }
+.category { font-size: 15px; letter-spacing: 2px; color: #ffda8b; }
+.season { font-size: 15px; color: #eed3a5; }
+.debugAnswers { position: relative; right: auto; bottom: auto; width: 100%; margin: 0 0 10px; padding: 6px 10px; border: 1px solid #b99b63; background: #121b22ed; font-size: 15px; }
+.debugAnswers > summary { cursor: pointer; }
+.debugAnswers[open] { z-index: 12; }
+.debugAnswers > strong { margin-top: 7px; }
+.debugAnswers > div { max-height: 100px; }
+.answerDock { bottom: calc(58px + env(safe-area-inset-bottom)); width: min(600px, calc(100% - 70px)); grid-template-columns: 44px minmax(0,1fr) 62px 90px; gap: 12px; }
+.answerDock :global(.daisy-btn), .inputWrap :global(.daisy-input) { min-height: 50px; font-size: 22px; }
+.notice { bottom: 124px; padding: 9px 14px; background: #271d12ed; border: 1px solid #ffd283; font-size: 18px; }
+.feedbackNotice { padding: 0; border: 0; }
+.feedback { top: 43%; max-height: calc(57% - 126px); width: min(520px, calc(100% - 100px)); padding: 16px 22px 10px; background: #101e28ef; border: 1px solid #8a7959; border-radius: 0; animation: panel-arrive .35s ease both; scrollbar-width: thin; scrollbar-color: #b89a5c #15232b; }
+.feedback::-webkit-scrollbar { display: block; width: 4px; }
+.feedback::-webkit-scrollbar-thumb { background: #b89a5c; }
+.feedback h2 { font-size: 28px; margin-bottom: 6px; }
+.rarity { margin-bottom: 11px; }
+.accepted { font-size: 25px; margin-bottom: 9px; }
+.points { font-size: 25px; }
+.points > span { font-size: 20px; }
+.rarity > span { font-size: 13px; }
+.examples { margin-top: 11px; }
+.examples h3 { font-size: 14px; }
+.examples > div { font-size: 18px; margin-block: 4px; }
+.batteryNotice, .sourceButton { font-size: 16px; }
+.next { bottom: calc(58px + env(safe-area-inset-bottom)); width: 250px; min-height: 50px !important; font-size: 22px !important; }
+.carryingAnswer { top: 82px; font-size: 20px; padding: 7px 12px; }
+.sceneFoot { font-size: 13px; letter-spacing: .5px; bottom: calc(7px + env(safe-area-inset-bottom)); color: #f3dfb8; }
+.sceneFoot button { font-size: 14px; min-height: 36px; border: 1px solid #887455; background: #1c1c19eb; padding: 6px 9px; }
+.resultPanel { top: 6%; bottom: 7%; background: #111f28f5; border-color: #a48a58; border-radius: 0; padding: 24px; }
+.resultTop, .recordLine, .recap > h3 { font-size: 16px; }
+.recap summary { font-size: 17px; line-height: 1.2; }
+.recap summary b { font-size: 22px; }
+.resultButtons :global(.daisy-btn) { font-size: 21px; min-height: 48px; }
+@keyframes panel-arrive { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 809px) {
+ .title { top: 11%; } .title h1 { font-size: clamp(54px, 14cqw, 85px); letter-spacing: 3px; }
+ .ftc { font-size: 23px; letter-spacing: 4px; }
+ .title > p { font-size: 16px; letter-spacing: 1px; margin-top: 14px; padding: 8px 11px; }
+ .menu { bottom: 8%; gap: 10px; } .menu > p { font-size: 14px; }
+ .begin { font-size: 22px !important; min-height: 54px !important; }
+ .hud { top: max(10px, env(safe-area-inset-top)); }
+ .hud :global(.daisy-btn) { min-height: 40px; padding: 7px; }
+ .iconButton { width: 37px; } .quit { min-width: 50px; font-size: 14px !important; }
+ .scoreBox { min-width: 83px; padding: 7px 8px; } .scoreBox > span { font-size: 12px; }
+ .scoreBox strong { font-size: 30px; } .scoreBox small { font-size: 18px; }
+ .roundBox { top: 78px; font-size: 14px; min-width: 96px; padding: 7px; }
+ .air { top: 49px; right: 0; } .air b { font-size: 14px; } .air > span { font-size: 12px; }
+ .prompt { top: 46%; width: calc(100% - 48px); max-height: 32%; padding: 16px; }
+ .prompt h2 { font-size: 28px; } .prompt p { font-size: 17px; } .category, .season { font-size: 14px; }
+ .answerDock { bottom: calc(62px + env(safe-area-inset-bottom)); width: calc(100% - 28px); grid-template-columns: 32px minmax(0,1fr) 43px 66px; gap: 7px; }
+ .answerDock :global(.daisy-btn) { min-height: 48px; font-size: 17px; }
+ .inputWrap :global(.daisy-input) { font-size: 22px; min-height: 48px; }
+ .notice { bottom: 122px; font-size: 17px; width: calc(100% - 48px); }
+ .feedback { top: 48%; width: calc(100% - 48px); max-height: calc(52% - 128px); padding: 17px 16px 10px; }
+ .feedback h2 { font-size: 27px; } .accepted { font-size: 26px; } .points { font-size: 25px; } .points span { font-size: 18px; }
+ .examples h3 { font-size: 13px; } .examples > div { font-size: 18px; }
+ .next { bottom: calc(62px + env(safe-area-inset-bottom)); }
+ .sceneFoot { font-size: 11px; letter-spacing: 0; gap: 6px; }
+ .sceneFoot > span { max-width: 132px; text-align: right; line-height: 1.2; }
+ .sceneFoot button { font-size: 13px; min-height: 36px; }
+ .resultPanel { top: 3%; bottom: 7%; padding: 18px 15px; }
+ .resultTop, .recordLine { font-size: 14px; } .recap summary { font-size: 16px; }
+ .resultButtons :global(.daisy-btn) { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .title, .menu, .scene :global(.daisy-btn) { transition: none; } .prompt, .feedback { animation: none; }
 }

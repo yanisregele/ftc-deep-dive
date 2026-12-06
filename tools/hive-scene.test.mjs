@@ -19,8 +19,8 @@ test("the actual scene synchronizes score/camera, pauses when hidden, and sleeps
     counter, onSettled: (depth) => settled.push(depth), children: null };
   const scene = sceneHarness(module.exports, props);
   scene.step();
-  assert.equal(scene.root.querySelector("[data-surface]").style.opacity, "0", "Cottage stays out of the active calm zone");
-  assert.ok(Number(scene.root.querySelector("[data-flowers]").style.opacity) > 0, "Edge flowers remain visible to react to the dive");
+  assert.ok(scene.root.querySelector("[data-surface]").style.transform.includes("translate3d"), "Cottage moves out with the world instead of disappearing");
+  assert.equal(Number(scene.root.querySelector("[data-flowers]").style.opacity), 0, "Surface fades only after the entrance journey");
   props = { ...props, depth: 100, animateDescent: true }; scene.render(props); scene.step(90);
   const mid = Number(scene.root.dataset.depth);
   assert.ok(mid > 0 && mid < 100);
@@ -71,7 +71,7 @@ test("zone transitions occur at real cm boundaries, with a bounded Endless zone"
     assert.equal(zoneIndex(zone.depth), i);
     if (i) assert.equal(zoneIndex(zone.depth - 0.001), i - 1);
   });
-  assert.equal(zoneIndex(100_000), 3);
+  assert.equal(zoneIndex(100_000), HIVE_ZONES.length - 1);
   for (const depth of [0, 700, 1000, 100_000, -10]) {
     const offset = wrap(depth * 1.3, 768);
     assert.ok(offset >= 0 && offset < 768);
@@ -121,7 +121,7 @@ test("all repeating art plates have identical top/bottom scanlines", async () =>
 });
 
 
-test("large falls plunge over 60% of the screen and recover; short falls stay short", () => {
+test("the camera follows: robot remains central for every scoring tier", () => {
   function peak(gain) {
     const counter = { current: { textContent: "" } };
     let props = { depth: 0, active: true, record: 0, animateDescent: false, reduced: false,
@@ -132,36 +132,36 @@ test("large falls plunge over 60% of the screen and recover; short falls stay sh
     for (let frame=0;frame<250;frame++) {
       scene.step();
       const transform = scene.root.querySelector("[data-robot]").style.transform;
-      maximum = Math.max(maximum, Number(transform.match(/translate3d\([^,]+,([^p]+)px/)[1]) + 19);
+      maximum = Math.max(maximum, Number(transform.match(/translate3d\([^,]+,([^p]+)px/)[1]) + parseFloat(scene.root.querySelector("[data-robot]").style.height) / 2);
     }
     assert.equal(scene.root.dataset.depth, gain.toFixed(3)); scene.dispose(); return maximum / 810;
   }
-  assert.ok(peak(100) > 0.60); assert.ok(peak(10) < 0.30);
-  assert.equal(module.exports.descentDuration(10), 1200);
-  assert.equal(module.exports.descentDuration(100), 3500);
+  for (const gain of [10, 60, 100]) { assert.ok(peak(gain) >= .31); assert.ok(peak(gain) < .49); }
+  assert.equal(module.exports.descentDuration(10), 1000);
+  assert.equal(module.exports.descentDuration(100), 4000);
 });
 
 test("milestone callback fires as camera crosses the threshold, before settling", () => {
   let scene; const events=[];
-  let props={depth:100,active:true,record:0,animateDescent:false,reduced:false,
+  let props={depth:200,active:true,record:0,animateDescent:false,reduced:false,
     counter:{current:{textContent:""}},onSettled(){},children:null,
-    onBiome(zone){events.push({zone,depth:scene ? Number(scene.root.dataset.depth) : 100});}};
+    onBiome(zone){events.push({zone,depth:scene ? Number(scene.root.dataset.depth) : 200});}};
   scene=sceneHarness(module.exports,props); scene.step();
-  props={...props,depth:200,animateDescent:true};scene.render(props);
+  props={...props,depth:300,animateDescent:true};scene.render(props);
   const palettes=scene.root.querySelectorAll("[data-palette]");
   let blended=false, largestShadeStep=0;
   let previousShade=Number(scene.root.querySelector("[data-light]").style.opacity);
   for(let frame=0;frame<250;frame++) {
     scene.step();
-    blended ||= Number(palettes[0].style.opacity)>0 && Number(palettes[1].style.opacity)>0;
+    blended ||= Number(palettes[2].style.opacity)>0 && Number(palettes[3].style.opacity)>0;
     const shade=Number(scene.root.querySelector("[data-light]").style.opacity);
     largestShadeStep=Math.max(largestShadeStep,Math.abs(shade-previousShade)); previousShade=shade;
   }
-  const crossed=events.find(event=>event.zone===1);
-  assert.ok(crossed.depth>=150 && crossed.depth<152);
+  const crossed=events.find(event=>event.zone===3);
+  assert.ok(crossed.depth>=240 && crossed.depth<242);
   assert.ok(blended, "Biome colors must crossfade while the camera is moving");
   assert.ok(largestShadeStep<0.01, "Depth lighting must not jump at the milestone");
-  assert.equal(scene.root.dataset.depth,"200.000");scene.dispose();
+  assert.equal(scene.root.dataset.depth,"300.000");scene.dispose();
 });
 
 
@@ -177,4 +177,38 @@ test("anticipation, fall and recovery meet without position or velocity disconti
       assert.ok(Math.abs(left-right)<0.001, 'Motion must be C1 at phase boundaries');
     }
   }
+});
+
+test("entry completes once after the journey, pauses when hidden, and restarts cleanly", () => {
+  let entered = 0;
+  let props = { depth: 0, active: false, entering: false, record: 0, reduced: false,
+    animateDescent: false, counter: { current: { textContent: "" } }, onSettled() {},
+    onEntered() { entered++; }, children: null };
+  const scene = sceneHarness(module.exports, props);
+  props = { ...props, entering: true }; scene.render(props); scene.step(70);
+  assert.equal(entered, 0); assert.ok(Number(scene.root.dataset.entry) > 0);
+  const entry = scene.root.dataset.entry;
+  scene.hide(true); scene.step(200); assert.equal(scene.root.dataset.entry, entry);
+  scene.hide(false); scene.step(200); assert.equal(entered, 1);
+  scene.step(200); assert.equal(entered, 1);
+  props = { ...props, entering: false, active: true }; scene.render(props); scene.step();
+  props = { ...props, entering: true, active: false }; scene.render(props); scene.step();
+  assert.ok(Number(scene.root.dataset.entry) < .02); scene.step(200);
+  assert.equal(entered, 2); scene.dispose();
+});
+
+test("world distance scales with score; zero points never move the camera; reduced motion interrupts safely", () => {
+  let props = { depth: 0, active: true, record: 0, reduced: false, animateDescent: false,
+    counter: { current: { textContent: "" } }, onSettled() {}, children: null };
+  const scene = sceneHarness(module.exports, props, 1366, 768); scene.step();
+  const start = Number(scene.root.dataset.cameraY);
+  scene.step(30);
+  assert.equal(scene.root.dataset.visualScreens, "0.00000");
+  assert.ok(Math.abs(Number(scene.root.dataset.cameraY) - start) < 6, "Idle sway stays within three screen pixels");
+  props = { ...props, depth: 60, animateDescent: true }; scene.render(props); scene.step(30);
+  assert.ok(Number(scene.root.dataset.depth) > 0 && Number(scene.root.dataset.depth) < 60);
+  props = { ...props, reduced: true }; scene.render(props); scene.step();
+  assert.equal(scene.root.dataset.depth, "60.000"); assert.equal(scene.pendingFrames, 0);
+  assert.ok(Math.abs(Number(scene.root.dataset.cameraY) - start - 3 * 768 / module.exports.CAMERA_ZOOM) < .02);
+  scene.dispose();
 });
